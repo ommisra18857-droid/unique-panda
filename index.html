@@ -2523,8 +2523,8 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         }
       }
 
-      // Built-in local admin passcode check ('admin123')
-      if (pass === 'admin123') {
+      // Built-in local admin passcode check ('amar2511')
+      if (pass === 'amar2511') {
         state.isAdmin = true;
         sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
         closeModal('adminLoginModal');
