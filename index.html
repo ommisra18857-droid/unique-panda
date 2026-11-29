@@ -3072,5 +3072,64 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
       initSupabaseIfConfigured();
     });
   </script>
+  <!-- Dynamic UPI QR Payment Popup -->
+<div id="upi-qr-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#FAF8F5; color:#1E1E1E; max-width:380px; width:100%; border-radius:16px; padding:24px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.25); position:relative;">
+    <button type="button" onclick="closeUpiQrPopup()" style="position:absolute; top:12px; right:14px; background:none; border:none; font-size:22px; cursor:pointer;">&times;</button>
+    <p style="font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#6B665F; margin:0 0 6px;">Scan &amp; Pay via Any UPI App</p>
+    <h3 style="margin:0 0 4px; font-size:22px;">Pay &#8377;<span id="upi-modal-amount">0</span></h3>
+    <p style="font-size:13px; color:#555; margin:0 0 16px;">Amount is locked for your order. Scan directly or take a screenshot to pay in GPay / PhonePe / Paytm.</p>
+
+    <div style="background:#fff; padding:14px; border-radius:12px; display:inline-block; border:1px solid #E5E0D8;">
+      <img id="upi-qr-image" src="" alt="UPI Payment QR Code" style="width:220px; height:220px; display:block;" />
+    </div>
+
+    <p style="font-size:13px; margin:14px 0 4px;">UPI ID: <strong id="upi-id-display">yourname@okaxis</strong></p>
+    <a id="upi-direct-app-btn" href="#" style="display:inline-block; margin:10px 0 14px; padding:10px 18px; background:#1E1E1E; color:#fff; border-radius:999px; text-decoration:none; font-size:13px;">Open UPI App Directly (Mobile)</a>
+
+    <div style="text-align:left; margin-top:8px;">
+      <label style="font-size:12px; color:#444; display:block; margin-bottom:4px;">12-Digit UPI Ref / UTR Number (Optional)</label>
+      <input id="upi-utr-input" type="text" maxlength="12" placeholder="e.g. 432198765432" style="width:100%; padding:10px; border:1px solid #D5CFC7; border-radius:8px; box-sizing:border-box;" />
+    </div>
+
+    <button type="button" onclick="confirmUpiPaymentSubmitted()" style="width:100%; margin-top:14px; padding:12px; background:#2E5A44; color:#fff; border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;">
+      I Have Completed Payment &rarr; Place Order
+    </button>
+  </div>
+</div>
+
+<script>
+  let pendingUpiOrderCallback = null;
+
+  function openUpiQrPopup(totalAmount, orderNote = "UNIQUE PANDA Order", onConfirm = null) {
+    const merchantUpiId = "ayushmisra18857-1@okicici"; // Replace with your real UPI ID
+    const merchantName = "UNIQUE PANDA";
+    const formattedAmount = Number(totalAmount || 0).toFixed(2);
+
+    const upiUri = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(merchantName)}&am=${formattedAmount}&cu=INR&tn=${encodeURIComponent(orderNote)}`;
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=${encodeURIComponent(upiUri)}`;
+
+    document.getElementById("upi-modal-amount").textContent = formattedAmount;
+    document.getElementById("upi-id-display").textContent = merchantUpiId;
+    document.getElementById("upi-qr-image").src = qrApiUrl;
+    document.getElementById("upi-direct-app-btn").href = upiUri;
+    document.getElementById("upi-utr-input").value = "";
+    pendingUpiOrderCallback = onConfirm;
+    document.getElementById("upi-qr-modal").style.display = "flex";
+  }
+
+  function closeUpiQrPopup() {
+    document.getElementById("upi-qr-modal").style.display = "none";
+  }
+
+  function confirmUpiPaymentSubmitted() {
+    const utr = document.getElementById("upi-utr-input").value.trim();
+    const callback = pendingUpiOrderCallback;
+    closeUpiQrPopup();
+    if (typeof callback === "function") {
+      callback(utr);
+    }
+  }
+</script>
 </body>
 </html>
