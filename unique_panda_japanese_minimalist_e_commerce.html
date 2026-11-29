@@ -1,0 +1,3076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIQUE PANDA — Japanese Minimalism & Artisanal Goods</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS Client (Optional Live Sync) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            'ivory-dark': '#F2EDE4',
+            sage: '#7C9082',
+            'sage-dark': '#5F7165',
+            'sage-light': '#E6ECE8',
+            blush: '#EBC8C9',
+            'blush-light': '#F7EAEA',
+            charcoal: '#232625',
+            'charcoal-light': '#4A4F4D',
+            'charcoal-muted': '#767C79',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            'zen': '0 10px 40px -10px rgba(35, 38, 37, 0.06)',
+            'zen-lg': '0 20px 50px -12px rgba(35, 38, 37, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle Japanese aesthetic rules */
+    body {
+      background-color: #FAF7F2;
+      color: #232625;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle Washi paper grain texture overlay */
+    .washi-texture {
+      background-image: radial-gradient(rgba(124, 144, 130, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Gentle floating petal drift (low-motion, serene) */
+    @keyframes gentleDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .animate-zen-float {
+      animation: gentleDrift 7s ease-in-out infinite;
+    }
+
+    /* Custom clean scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9D1CC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C9082;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-charcoal">
+
+  <!-- ===================================================================== -->
+  <!-- SUBTLE AMBIENT SVG MOTIFS (BAMBOO & CHERRY BLOSSOM WATERMARKS)        -->
+  <!-- ===================================================================== -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-35" aria-hidden="true">
+    <!-- Top-right delicate cherry blossom branch SVG -->
+    <svg class="absolute -top-6 -right-8 w-72 h-72 text-blush animate-zen-float" viewBox="0 0 240 240" fill="none">
+      <path d="M240 20C180 45 145 85 95 145M155 72C130 68 112 52 98 35M128 106C148 118 165 135 175 158" stroke="#7C9082" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+      <!-- Sakura Blossoms -->
+      <g transform="translate(95, 145)">
+        <circle cx="0" cy="-10" r="7" fill="#EBC8C9" fill-opacity="0.7"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#EBC8C9" fill-opacity="0.7"/>
+        <circle cx="6" cy="8" r="7" fill="#EBC8C9" fill-opacity="0.7"/>
+        <circle cx="-6" cy="8" r="7" fill="#EBC8C9" fill-opacity="0.7"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#EBC8C9" fill-opacity="0.7"/>
+        <circle cx="0" cy="0" r="3" fill="#7C9082"/>
+      </g>
+      <g transform="translate(98, 35) scale(0.75)">
+        <circle cx="0" cy="-10" r="7" fill="#EBC8C9" fill-opacity="0.65"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#EBC8C9" fill-opacity="0.65"/>
+        <circle cx="6" cy="8" r="7" fill="#EBC8C9" fill-opacity="0.65"/>
+        <circle cx="-6" cy="8" r="7" fill="#EBC8C9" fill-opacity="0.65"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#EBC8C9" fill-opacity="0.65"/>
+        <circle cx="0" cy="0" r="3" fill="#7C9082"/>
+      </g>
+      <g transform="translate(175, 158) scale(0.8)">
+        <circle cx="0" cy="-10" r="7" fill="#EBC8C9" fill-opacity="0.6"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#EBC8C9" fill-opacity="0.6"/>
+        <circle cx="6" cy="8" r="7" fill="#EBC8C9" fill-opacity="0.6"/>
+        <circle cx="-6" cy="8" r="7" fill="#EBC8C9" fill-opacity="0.6"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#EBC8C9" fill-opacity="0.6"/>
+        <circle cx="0" cy="0" r="3" fill="#7C9082"/>
+      </g>
+    </svg>
+
+    <!-- Bottom-left minimalist bamboo stalks SVG -->
+    <svg class="absolute -bottom-8 -left-6 w-64 h-80 text-sage" viewBox="0 0 200 260" fill="none">
+      <line x1="36" y1="260" x2="42" y2="20" stroke="#7C9082" stroke-width="2.2" stroke-opacity="0.35"/>
+      <line x1="33" y1="190" x2="43" y2="190" stroke="#7C9082" stroke-width="2.5" stroke-opacity="0.5"/>
+      <line x1="35" y1="120" x2="45" y2="120" stroke="#7C9082" stroke-width="2.5" stroke-opacity="0.5"/>
+      <line x1="37" y1="55" x2="46" y2="55" stroke="#7C9082" stroke-width="2.5" stroke-opacity="0.5"/>
+      <!-- Bamboo Leaves -->
+      <path d="M41 120C58 112 74 114 86 122C72 126 55 126 41 120Z" fill="#7C9082" fill-opacity="0.35"/>
+      <path d="M42 55C60 44 78 46 92 54C75 59 58 60 42 55Z" fill="#7C9082" fill-opacity="0.35"/>
+      <path d="M39 190C24 180 10 182 0 188C13 193 26 194 39 190Z" fill="#7C9082" fill-opacity="0.35"/>
+
+      <line x1="68" y1="260" x2="72" y2="65" stroke="#7C9082" stroke-width="1.6" stroke-opacity="0.28"/>
+      <line x1="65" y1="165" x2="74" y2="165" stroke="#7C9082" stroke-width="2" stroke-opacity="0.4"/>
+      <line x1="67" y1="100" x2="75" y2="100" stroke="#7C9082" stroke-width="2" stroke-opacity="0.4"/>
+      <path d="M71 100C86 90 104 92 115 99C100 104 85 104 71 100Z" fill="#7C9082" fill-opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP ANNOUNCEMENT BAR                                                  -->
+  <!-- ===================================================================== -->
+  <div class="relative z-30 bg-charcoal text-ivory text-xs tracking-widest uppercase py-2.5 px-4 text-center">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-blush inline-block"></span>
+      Complimentary Insured Delivery on Orders Above ₹1,999 &bull; Handcrafted Own &amp; Partner Creations
+      <span class="w-1.5 h-1.5 rounded-full bg-sage inline-block"></span>
+    </span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY MINIMALIST HEADER & NAVIGATION                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-charcoal/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Brand Emblem & Wordmark -->
+        <a href="#top" onclick="navigateHome(event)" class="flex items-center gap-3 group shrink-0">
+          <!-- Minimalist Geometric Panda & Bamboo Crest SVG -->
+          <div class="w-11 h-11 rounded-2xl bg-charcoal text-ivory flex items-center justify-center shadow-sm group-hover:bg-sage-dark transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+              <!-- Panda Ears -->
+              <circle cx="11" cy="11" r="4.5" fill="#FAF7F2"/>
+              <circle cx="29" cy="11" r="4.5" fill="#FAF7F2"/>
+              <!-- Panda Face Contour -->
+              <ellipse cx="20" cy="22" rx="12" ry="10.5" fill="#FAF7F2"/>
+              <!-- Eye Patches -->
+              <ellipse cx="15.2" cy="20.5" rx="3.2" ry="4" transform="rotate(-18 15.2 20.5)" fill="#232625"/>
+              <ellipse cx="24.8" cy="20.5" rx="3.2" ry="4" transform="rotate(18 24.8 20.5)" fill="#232625"/>
+              <!-- Eyes -->
+              <circle cx="15.6" cy="20" r="1.1" fill="#FAF7F2"/>
+              <circle cx="24.4" cy="20" r="1.1" fill="#FAF7F2"/>
+              <!-- Nose & Serene Smile -->
+              <ellipse cx="20" cy="24.8" rx="1.8" ry="1.2" fill="#232625"/>
+              <path d="M17.5 27.2C18.5 28.2 21.5 28.2 22.5 27.2" stroke="#232625" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Blush Cheeks -->
+              <circle cx="12.2" cy="24.5" r="1.6" fill="#EBC8C9"/>
+              <circle cx="27.8" cy="24.5" r="1.6" fill="#EBC8C9"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-wider text-charcoal block leading-none">
+              UNIQUE PANDA
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.26em] text-sage-dark font-medium block mt-1">
+              Artisanal Minimalism
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal-light">
+          <a href="#catalog" onclick="scrollToSection('catalog')" class="hover:text-charcoal transition-colors">Shop</a>
+          <a href="#collections" onclick="scrollToSection('collections')" class="hover:text-charcoal transition-colors">Collections</a>
+          <a href="#philosophy" onclick="scrollToSection('philosophy')" class="hover:text-charcoal transition-colors">Our Story</a>
+          <button type="button" onclick="openPolicyModal('shipping')" class="hover:text-charcoal transition-colors">Policies</button>
+          <button type="button" onclick="openPolicyModal('contact')" class="hover:text-charcoal transition-colors">Contact</button>
+        </nav>
+
+        <!-- Search Bar & Action Icons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Live Search Input (Desktop & Tablet) -->
+          <div class="relative hidden sm:block w-44 md:w-60">
+            <input
+              type="text"
+              id="headerSearchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="Search ceramics, silk..."
+              aria-label="Search products"
+              class="w-full bg-ivory-dark/80 border border-charcoal/10 focus:border-sage focus:bg-white rounded-full pl-9 pr-4 py-2 text-xs text-charcoal placeholder:text-charcoal-muted outline-none transition-all"
+            />
+            <svg class="w-4 h-4 text-charcoal-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Admin Portal Button -->
+          <button
+            type="button"
+            onclick="openAdminEntry()"
+            id="adminNavBtn"
+            title="Store Administrator Portal"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-charcoal/15 bg-white/80 hover:bg-charcoal hover:text-ivory text-xs font-medium text-charcoal transition-all"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="hidden md:inline" id="adminBtnLabel">Admin</span>
+          </button>
+
+          <!-- Shopping Cart Drawer Trigger -->
+          <button
+            type="button"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Open Shopping Cart"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-colors text-xs font-medium shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M6 7h12l1 13H5L6 7z" stroke-linejoin="round"/>
+              <path d="M9 7V5a3 3 0 016 0v2" stroke-linecap="round"/>
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-blush text-charcoal font-bold text-[11px]">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            type="button"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle Menu"
+            class="lg:hidden p-2 rounded-xl border border-charcoal/10 text-charcoal hover:bg-ivory-dark"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Expandable Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-charcoal/10 space-y-3">
+        <div class="relative">
+          <input
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search curated products..."
+            class="w-full bg-ivory-dark border border-charcoal/10 rounded-full pl-9 pr-4 py-2 text-sm text-charcoal outline-none"
+          />
+          <svg class="w-4 h-4 text-charcoal-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+          <a href="#catalog" onclick="scrollToSection('catalog'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/70">Shop Catalog</a>
+          <a href="#collections" onclick="scrollToSection('collections'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/70">Collections</a>
+          <a href="#philosophy" onclick="scrollToSection('philosophy'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/70">Our Story</a>
+          <button type="button" onclick="openPolicyModal('shipping'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-xl bg-white/70">Store Policies</button>
+          <button type="button" onclick="openPolicyModal('contact'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-xl bg-white/70 col-span-2">Contact &amp; Support</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN STOREFRONT VIEW                                                  -->
+  <!-- ===================================================================== -->
+  <main id="storefrontView" class="relative z-10">
+
+    <!-- 1. HERO SECTION WITH CLICKABLE AUTOPLAYING TRENDING VIDEO -->
+    <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sage-light border border-sage/25 text-sage-dark text-xs font-medium tracking-wider uppercase">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"/>
+            </svg>
+            Autumn / Sakura Curated Edition
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal leading-[1.12] tracking-tight">
+            Quiet Beauty in <br class="hidden sm:inline" />
+            <span class="italic font-normal text-sage-dark">Everyday Rituals.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal-light leading-relaxed max-w-xl font-light">
+            Discover thoughtfully crafted ceramics, hand-loomed silks, and sustainable bamboo objects. Curated from our own design studio and trusted partner artisans across the region.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="button"
+              onclick="scrollToSection('catalog')"
+              class="px-7 py-3.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-all text-sm font-medium shadow-zen flex items-center gap-2"
+            >
+              Explore Collection
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="filterDiscountOnly()"
+              class="px-6 py-3.5 rounded-full bg-blush-light hover:bg-blush text-charcoal border border-blush transition-all text-sm font-medium"
+            >
+              Seasonal Offers
+            </button>
+          </div>
+
+          <!-- Trust Pillars -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-charcoal/10 text-xs text-charcoal-light">
+            <div>
+              <p class="font-semibold text-charcoal text-sm">Own &amp; Partner</p>
+              <p class="mt-0.5">Hand-verified quality</p>
+            </div>
+            <div>
+              <p class="font-semibold text-charcoal text-sm">7-Day Exchange</p>
+              <p class="mt-0.5">Hassle-free support</p>
+            </div>
+            <div>
+              <p class="font-semibold text-charcoal text-sm">UPI &amp; COD</p>
+              <p class="mt-0.5">Flexible Indian checkout</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Clickable Trending Product Video Card -->
+        <div class="lg:col-span-6">
+          <div
+            onclick="openHeroProduct()"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter') openHeroProduct()"
+            aria-label="Click to view featured trending product"
+            class="group relative rounded-[2rem] overflow-hidden bg-ivory-dark border border-charcoal/10 shadow-zen-lg cursor-pointer aspect-[4/3] sm:aspect-[16/11]"
+          >
+            <!-- Autoplaying, Muted, Looping Trending Product Video -->
+            <video
+              id="heroProductVideo"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80"
+            >
+              <!-- Reliable open-source artisanal tea/ceramic lifestyle video -->
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-tea-into-a-cup-42879-large.mp4" type="video/mp4" />
+            </video>
+
+            <!-- Subtle Gradient Overlay for Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-transparent"></div>
+
+            <!-- Top Floating Badge -->
+            <div class="absolute top-5 left-5 right-5 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/95 backdrop-blur-sm text-charcoal text-xs font-semibold shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+                Trending Spotlight &bull; Click to Shop
+              </span>
+              <span class="w-10 h-10 rounded-full bg-ivory/90 text-charcoal flex items-center justify-center group-hover:bg-blush transition-colors shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M7 17L17 7M17 7H8M17 7v9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Bottom Associated Product Info -->
+            <div class="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-ivory">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-blush font-medium">Featured Studio Piece</p>
+                <h2 id="heroVideoProductTitle" class="text-2xl sm:text-3xl font-semibold mt-0.5">
+                  Kyoto Mist Matcha &amp; Tea Set
+                </h2>
+              </div>
+              <div class="bg-ivory/95 text-charcoal px-4 py-2 rounded-2xl backdrop-blur-sm shrink-0 self-start sm:self-end">
+                <span id="heroVideoProductPrice" class="text-sm font-bold">₹2,490</span>
+                <span class="text-xs text-sage-dark font-medium block">View Details &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. CURATED CATEGORIES STRIP -->
+    <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-semibold">Curated Departures</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Browse by Category</h2>
+        </div>
+        <button
+          type="button"
+          onclick="selectCategory('All')"
+          class="text-sm font-medium text-sage-dark hover:text-charcoal underline underline-offset-4 self-start sm:self-end"
+        >
+          View All Creations
+        </button>
+      </div>
+
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 3. PROMOTIONAL BANNER (SEASONAL SAKURA & BAMBOO) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="relative overflow-hidden rounded-[2rem] bg-sage-light border border-sage/25 p-7 sm:p-10 lg:p-12 washi-texture">
+        <!-- Decorative Blossom Accent -->
+        <svg class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-56 h-56 text-blush opacity-60 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="78" stroke="#7C9082" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="100" cy="100" r="52" stroke="#EBC8C9" stroke-width="2"/>
+          <path d="M60 135C85 110 115 85 145 60" stroke="#7C9082" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="115" cy="85" r="10" fill="#EBC8C9"/>
+          <circle cx="88" cy="108" r="8" fill="#EBC8C9"/>
+        </svg>
+
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-blush text-charcoal text-xs font-semibold uppercase tracking-wider">
+            Limited Seasonal Edit
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+            Sakura &amp; Bamboo Festival — Save up to 25% on Select Artisanal Pieces
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal-light">
+            Thoughtful objects designed to bring calm to your workspace, tea table, and wardrobe. Hand-inspected and dispatched directly from our studio and partner workshops.
+          </p>
+          <div class="pt-2">
+            <button
+              type="button"
+              onclick="filterDiscountOnly()"
+              class="px-6 py-3 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-colors text-sm font-medium"
+            >
+              Shop Discounted Items
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRODUCT CATALOG (FEATURED & DISCOUNTED PRODUCTS) -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <!-- Filter & Control Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-charcoal/10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-semibold">Our Collection</span>
+          <h2 id="catalogHeading" class="text-3xl sm:text-4xl font-semibold text-charcoal mt-1">All Curated Products</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Discounted Only Toggle -->
+          <button
+            type="button"
+            id="discountFilterBtn"
+            onclick="toggleDiscountFilter()"
+            class="px-4 py-2 rounded-full border border-charcoal/15 bg-white text-xs font-medium text-charcoal hover:border-sage transition-all"
+          >
+            On Sale Only
+          </button>
+
+          <!-- Shop Source Filter -->
+          <select
+            id="sourceFilterSelect"
+            onchange="handleSourceFilter(this.value)"
+            aria-label="Filter by shop source"
+            class="px-4 py-2 rounded-full border border-charcoal/15 bg-white text-xs font-medium text-charcoal outline-none focus:border-sage"
+          >
+            <option value="All">All Shops (Own &amp; Partner)</option>
+            <option value="Unique Panda Studio">Unique Panda Studio</option>
+            <option value="Partner Shop">Partner Artisan Shops</option>
+          </select>
+
+          <!-- Sort Selector -->
+          <select
+            id="sortSelect"
+            onchange="handleSort(this.value)"
+            aria-label="Sort products"
+            class="px-4 py-2 rounded-full border border-charcoal/15 bg-white text-xs font-medium text-charcoal outline-none focus:border-sage"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="discount">Highest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Pills -->
+      <div id="activeFilterSummary" class="hidden flex items-center gap-2 pt-4 text-xs text-charcoal-light">
+        <span id="filterSummaryText"></span>
+        <button type="button" onclick="resetAllFilters()" class="text-sage-dark font-semibold underline ml-2">Reset filters</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 mt-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyCatalogState" class="hidden text-center py-16 bg-white/60 rounded-3xl border border-charcoal/10 mt-8">
+        <p class="font-editorial text-2xl text-charcoal">No matching pieces found</p>
+        <p class="text-sm text-charcoal-light mt-1">Try adjusting your category filter or search keywords.</p>
+        <button type="button" onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-medium">
+          Show All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. BRAND STORY & CURATOR TESTIMONIALS -->
+    <section id="philosophy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="bg-white rounded-[2rem] border border-charcoal/10 p-8 sm:p-12 shadow-zen">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-semibold">The Unique Panda Way</span>
+            <h2 class="text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+              Bridging Studio Craft &amp; Trusted Partner Artisans
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal-light leading-relaxed">
+              Inspired by the Japanese principles of <em>Ma</em> (intentional space) and <em>Kanso</em> (simplicity), UNIQUE PANDA brings together objects created in our own design studio alongside carefully vetted pieces from independent partner workshops.
+            </p>
+            <p class="text-sm sm:text-base text-charcoal-light leading-relaxed">
+              Every listing on our storefront is manually curated, stocked, and quality-checked by our team—ensuring transparent pricing, honest materials, and dependable customer care.
+            </p>
+          </div>
+
+          <!-- Administrator-Authored Curator Notes / Testimonials (Clearly Labeled) -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-semibold text-charcoal">Curator Notes &amp; Studio Highlights</h3>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-sage-light text-sage-dark font-medium">
+                Published by Store Team
+              </span>
+            </div>
+            <div id="adminTestimonialsContainer" class="space-y-3">
+              <!-- Rendered dynamically from Admin Testimonials -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PRIVATE ADMIN DASHBOARD VIEW (HIDDEN UNTIL AUTHENTICATED)             -->
+  <!-- ===================================================================== -->
+  <section id="adminDashboardView" class="hidden relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Header Bar -->
+    <div class="bg-charcoal text-ivory rounded-3xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-zen-lg">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-sage text-ivory text-[11px] font-semibold uppercase tracking-wider">
+            Admin Console
+          </span>
+          <span id="dbConnectionBadge" class="px-2.5 py-0.5 rounded-full bg-ivory/15 text-blush text-[11px] font-medium">
+            Storage: Browser Local + Ready for Supabase
+          </span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold mt-2">UNIQUE PANDA Management</h1>
+        <p class="text-xs sm:text-sm text-ivory/75 mt-1">
+          Manage inventory, own &amp; partner listings, customer orders, reviews, and store policies.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="exitAdminToStore()"
+          class="px-4 py-2.5 rounded-full bg-ivory text-charcoal hover:bg-blush transition-colors text-xs font-semibold"
+        >
+          &larr; Back to Storefront
+        </button>
+        <button
+          type="button"
+          onclick="logoutAdmin()"
+          class="px-4 py-2.5 rounded-full border border-ivory/25 text-ivory hover:bg-ivory/10 transition-colors text-xs font-medium"
+        >
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Quick KPI Summary -->
+    <div id="adminKpiRow" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-charcoal/10 pb-4">
+      <button type="button" onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-charcoal text-ivory">
+        Orders Management
+      </button>
+      <button type="button" onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-charcoal border border-charcoal/10">
+        Products &amp; Stock
+      </button>
+      <button type="button" onclick="switchAdminTab('reviews')" data-admin-tab="reviews" class="admin-tab-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-charcoal border border-charcoal/10">
+        Reviews &amp; Curator Notes
+      </button>
+      <button type="button" onclick="switchAdminTab('policies')" data-admin-tab="policies" class="admin-tab-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-charcoal border border-charcoal/10">
+        Store Policies &amp; Contact
+      </button>
+      <button type="button" onclick="switchAdminTab('supabase')" data-admin-tab="supabase" class="admin-tab-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-charcoal border border-charcoal/10">
+        Supabase Database Setup
+      </button>
+    </div>
+
+    <!-- TAB 1: ORDERS MANAGEMENT -->
+    <div id="adminTab-orders" class="admin-tab-panel space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-charcoal/10">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-xs font-semibold text-charcoal">Filter Status:</label>
+          <select id="adminOrderStatusFilter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-charcoal/15 text-xs bg-ivory">
+            <option value="All">All Orders</option>
+            <option value="New">New</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Exchange">Exchange</option>
+            <option value="Refund">Refund</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          onclick="exportOrdersToCSV()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sage-dark text-ivory hover:bg-charcoal transition-colors text-xs font-semibold self-start sm:self-auto"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Export Orders (CSV)
+        </button>
+      </div>
+
+      <div id="adminOrdersList" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- TAB 2: PRODUCTS & INVENTORY MANAGEMENT -->
+    <div id="adminTab-products" class="admin-tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-charcoal/10">
+        <div>
+          <h3 class="text-xl font-semibold text-charcoal">Product Catalog &amp; Manual Stock</h3>
+          <p class="text-xs text-charcoal-light">Add, edit, delete, adjust stock levels, set discounts, or mark items out of stock.</p>
+        </div>
+        <button
+          type="button"
+          onclick="openProductEditorModal()"
+          class="px-5 py-2.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-colors text-xs font-semibold self-start sm:self-auto"
+        >
+          + Add New Product
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-charcoal/10 overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-charcoal/10 bg-ivory-dark/60 text-[11px] uppercase tracking-wider text-charcoal-light">
+              <th class="py-3.5 px-4">Product</th>
+              <th class="py-3.5 px-4">Category &amp; Shop</th>
+              <th class="py-3.5 px-4">Pricing &amp; Discount</th>
+              <th class="py-3.5 px-4">Manual Stock</th>
+              <th class="py-3.5 px-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTableBody" class="divide-y divide-charcoal/10 text-sm">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: REVIEWS & CURATOR TESTIMONIALS -->
+    <div id="adminTab-reviews" class="admin-tab-panel hidden space-y-6">
+      <!-- Post Admin-Authored Testimonial Form -->
+      <div class="bg-white p-6 rounded-2xl border border-charcoal/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xl font-semibold text-charcoal">Publish Curator Note / Store Testimonial</h3>
+            <p class="text-xs text-charcoal-light">Displayed transparently on the homepage with a "Published by Store Team" label.</p>
+          </div>
+        </div>
+        <form onsubmit="submitAdminTestimonial(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input
+            type="text"
+            id="adminTestimonialAuthor"
+            required
+            placeholder="Author Name & Role (e.g., Meera K., Lead Curator)"
+            class="px-4 py-2.5 rounded-xl border border-charcoal/15 text-xs bg-ivory outline-none focus:border-sage"
+          />
+          <input
+            type="text"
+            id="adminTestimonialQuote"
+            required
+            placeholder="Write genuine studio note or craftsmanship highlight..."
+            class="md:col-span-2 px-4 py-2.5 rounded-xl border border-charcoal/15 text-xs bg-ivory outline-none focus:border-sage"
+          />
+          <div class="md:col-span-3 flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-sage-dark text-ivory hover:bg-charcoal text-xs font-semibold">
+              Publish Curator Note
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Customer Reviews Moderation Queue -->
+      <div class="bg-white p-6 rounded-2xl border border-charcoal/10 space-y-4">
+        <h3 class="text-xl font-semibold text-charcoal">Customer Reviews Moderation</h3>
+        <div id="adminReviewsList" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: EDITABLE POLICIES & CONTACT -->
+    <div id="adminTab-policies" class="admin-tab-panel hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-charcoal/10 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-semibold text-charcoal">Edit Store Policies &amp; Contact Information</h3>
+            <p class="text-xs text-charcoal-light">Updates reflect immediately across the public storefront and policy modals.</p>
+          </div>
+          <select id="policyEditorSelector" onchange="loadPolicyIntoEditor(this.value)" class="px-4 py-2.5 rounded-xl border border-charcoal/15 text-xs font-semibold bg-ivory">
+            <option value="privacy">Privacy Policy</option>
+            <option value="terms">Terms and Conditions</option>
+            <option value="shipping">Shipping and Delivery Policy</option>
+            <option value="exchange">7-Day Exchange Policy</option>
+            <option value="refund">Eligible Refund Policy</option>
+            <option value="contact">Contact and Customer Support</option>
+          </select>
+        </div>
+
+        <div class="space-y-3">
+          <label class="block text-xs font-semibold text-charcoal">Policy Title</label>
+          <input type="text" id="policyTitleInput" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 text-sm bg-ivory outline-none focus:border-sage" />
+
+          <label class="block text-xs font-semibold text-charcoal pt-2">Policy Content</label>
+          <textarea id="policyContentInput" rows="9" class="w-full px-4 py-3 rounded-xl border border-charcoal/15 text-sm bg-ivory outline-none focus:border-sage leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="saveEditedPolicy()" class="px-6 py-2.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark text-xs font-semibold">
+            Save Policy Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SUPABASE CONFIGURATION & SQL SCHEMA -->
+    <div id="adminTab-supabase" class="admin-tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-charcoal/10 space-y-4">
+          <h3 class="text-xl font-semibold text-charcoal">Connect Live Supabase Backend</h3>
+          <p class="text-xs text-charcoal-light leading-relaxed">
+            Enter your Supabase Project URL and public <code>anon</code> key to synchronize products, orders, reviews, and policies with PostgreSQL. Never paste your <code>service_role</code> secret key in frontend code.
+          </p>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Supabase Project URL</label>
+              <input type="url" id="supabaseUrlInput" placeholder="https://xyzcompany.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 text-xs bg-ivory outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Supabase Anon Public Key</label>
+              <input type="text" id="supabaseAnonInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 text-xs bg-ivory outline-none" />
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" onclick="saveSupabaseConfig()" class="px-5 py-2.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark text-xs font-semibold">
+                Save &amp; Sync Supabase
+              </button>
+              <button type="button" onclick="disconnectSupabase()" class="px-4 py-2.5 rounded-full border border-charcoal/15 text-xs font-medium">
+                Use Local Mode
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-charcoal/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-semibold text-charcoal">PostgreSQL Schema &amp; RLS Policies</h3>
+            <button type="button" onclick="copySqlSchema()" class="px-3.5 py-1.5 rounded-full bg-sage-light text-sage-dark hover:bg-sage hover:text-ivory text-xs font-semibold transition-colors">
+              Copy SQL
+            </button>
+          </div>
+          <p class="text-xs text-charcoal-light">
+            Run this script in your Supabase SQL Editor to create tables with Row Level Security protecting customer order details.
+          </p>
+          <pre id="supabaseSqlCode" class="bg-charcoal text-ivory p-4 rounded-xl text-[11px] overflow-x-auto max-h-72 leading-relaxed font-mono">-- UNIQUE PANDA Supabase Schema
+create table if not exists products (
+  id text primary key,
+  name text not null,
+  category text not null,
+  shop_source text not null default 'Unique Panda Studio',
+  price numeric not null,
+  discount_type text default 'none',
+  discount_value numeric default 0,
+  stock integer not null default 0,
+  out_of_stock boolean default false,
+  sizes jsonb default '["Standard"]'::jsonb,
+  colors jsonb default '["Natural"]'::jsonb,
+  image text,
+  description text,
+  featured boolean default false,
+  created_at timestamptz default now()
+);
+
+create table if not exists orders (
+  id text primary key,
+  customer_name text not null,
+  mobile text not null,
+  address text not null,
+  city text not null,
+  state text not null,
+  pincode text not null,
+  items jsonb not null,
+  subtotal numeric not null,
+  total numeric not null,
+  payment_method text not null,
+  payment_status text default 'Pending',
+  upi_ref text,
+  order_status text default 'New',
+  notes text,
+  created_at timestamptz default now()
+);
+
+create table if not exists reviews (
+  id text primary key,
+  product_id text references products(id) on delete cascade,
+  customer_name text not null,
+  rating integer check (rating >= 1 and rating <= 5),
+  comment text not null,
+  status text default 'Pending',
+  admin_reply text,
+  created_at timestamptz default now()
+);
+
+create table if not exists policies (
+  slug text primary key,
+  title text not null,
+  content text not null,
+  updated_at timestamptz default now()
+);
+
+-- Enable Row Level Security (RLS)
+alter table products enable row level security;
+alter table orders enable row level security;
+alter table reviews enable row level security;
+alter table policies enable row level security;
+
+-- Public read access for products, policies, and approved reviews
+create policy "Public read products" on products for select using (true);
+create policy "Public read policies" on policies for select using (true);
+create policy "Public read approved reviews" on reviews for select using (status = 'Approved');
+
+-- Public insert for new customer orders & pending reviews
+create policy "Public create orders" on orders for insert with check (true);
+create policy "Public submit reviews" on reviews for insert with check (status = 'Pending');
+
+-- Authenticated Admin full access
+create policy "Admin all products" on products for all using (auth.role() = 'authenticated');
+create policy "Admin all orders" on orders for all using (auth.role() = 'authenticated');
+create policy "Admin all reviews" on reviews for all using (auth.role() = 'authenticated');
+create policy "Admin all policies" on policies for all using (auth.role() = 'authenticated');</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMALIST JAPANESE FOOTER                                            -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 bg-charcoal text-ivory mt-16 border-t border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-ivory/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-ivory text-charcoal flex items-center justify-center font-editorial font-bold text-lg">
+              UP
+            </div>
+            <span class="font-editorial text-2xl font-semibold tracking-wider">UNIQUE PANDA</span>
+          </div>
+          <p class="text-xs sm:text-sm text-ivory/70 leading-relaxed max-w-sm">
+            Artisanal Japanese minimalism for mindful living. Curated creations from Unique Panda Studio and trusted partner workshops.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-blush">
+            <span>Crafted with calm &bull; Bamboo &amp; Sakura Inspired</span>
+          </div>
+        </div>
+
+        <!-- Shop Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-editorial text-lg font-semibold text-ivory">Collections</h4>
+          <ul class="space-y-2 text-xs text-ivory/75">
+            <li><button type="button" onclick="selectCategory('Ceramics & Tea'); scrollToSection('catalog')" class="hover:text-blush">Ceramics &amp; Tea</button></li>
+            <li><button type="button" onclick="selectCategory('Apparel & Silk'); scrollToSection('catalog')" class="hover:text-blush">Apparel &amp; Silk</button></li>
+            <li><button type="button" onclick="selectCategory('Home & Bamboo'); scrollToSection('catalog')" class="hover:text-blush">Home &amp; Bamboo</button></li>
+            <li><button type="button" onclick="selectCategory('Stationery & Art'); scrollToSection('catalog')" class="hover:text-blush">Stationery &amp; Art</button></li>
+            <li><button type="button" onclick="filterDiscountOnly()" class="hover:text-blush">Seasonal Offers</button></li>
+          </ul>
+        </div>
+
+        <!-- Editable Legal & Store Policies -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-editorial text-lg font-semibold text-ivory">Policies &amp; Care</h4>
+          <ul class="space-y-2 text-xs text-ivory/75">
+            <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-blush">Privacy Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-blush">Terms and Conditions</button></li>
+            <li><button type="button" onclick="openPolicyModal('shipping')" class="hover:text-blush">Shipping and Delivery Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('exchange')" class="hover:text-blush">7-Day Exchange Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('refund')" class="hover:text-blush">Eligible Refund Policy</button></li>
+          </ul>
+        </div>
+
+        <!-- Support & Contact -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-editorial text-lg font-semibold text-ivory">Customer Support</h4>
+          <p class="text-xs text-ivory/75 leading-relaxed">
+            Questions about sizing, partner artisans, or an existing order? Reach our concierge team directly.
+          </p>
+          <button
+            type="button"
+            onclick="openPolicyModal('contact')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory text-charcoal hover:bg-blush transition-colors text-xs font-semibold"
+          >
+            Contact &amp; Support Desk
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
+        <p>&copy; <span id="currentYear"></span> UNIQUE PANDA. All rights reserved.</p>
+        <p>Secure UPI &amp; Cash on Delivery &bull; We never store card or UPI PIN credentials.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PRODUCT DETAIL, VARIANTS & GENUINE REVIEWS                   -->
+  <!-- ===================================================================== -->
+  <div id="productDetailModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-4xl rounded-[2rem] border border-charcoal/10 shadow-zen-lg overflow-hidden my-8 max-h-[90vh] flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-charcoal/10 bg-white/70">
+        <span id="modalProductSourceBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sage-light text-sage-dark">
+          Unique Panda Studio
+        </span>
+        <button type="button" onclick="closeModal('productDetailModal')" aria-label="Close modal" class="w-9 h-9 rounded-full bg-ivory-dark hover:bg-blush flex items-center justify-center text-charcoal">
+          &times;
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Content -->
+      <div id="productDetailContent" class="p-6 sm:p-8 overflow-y-auto space-y-8">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER: SHOPPING CART                                      -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-ivory w-full max-w-md h-full shadow-zen-lg flex flex-col justify-between border-l border-charcoal/10">
+      <!-- Cart Header -->
+      <div class="px-6 py-5 border-b border-charcoal/10 flex items-center justify-between bg-white">
+        <div>
+          <h3 class="text-2xl font-semibold text-charcoal">Your Shopping Bag</h3>
+          <p class="text-xs text-charcoal-light" id="cartDrawerSubtitle">0 curated items</p>
+        </div>
+        <button type="button" onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-ivory-dark hover:bg-blush flex items-center justify-center text-charcoal text-lg">
+          &times;
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Cart Footer / Summary -->
+      <div id="cartFooterSection" class="p-6 bg-white border-t border-charcoal/10 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-charcoal-light">
+            <span>Original Total</span>
+            <span id="cartOriginalTotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-sage-dark font-medium">
+            <span>Seasonal Savings</span>
+            <span id="cartSavingsTotal">-₹0</span>
+          </div>
+          <div class="flex justify-between text-charcoal-light">
+            <span>Delivery</span>
+            <span id="cartShippingFee">Free</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-charcoal/10">
+            <span>Total Payable</span>
+            <span id="cartFinalTotal">₹0</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="openCheckoutModal()"
+          class="w-full py-3.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-colors text-sm font-semibold shadow-zen"
+        >
+          Proceed to Secure Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SECURE CHECKOUT (UPI & CASH ON DELIVERY)                     -->
+  <!-- ===================================================================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-3xl rounded-[2rem] border border-charcoal/10 shadow-zen-lg overflow-hidden my-8 max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-white border-b border-charcoal/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-2xl font-semibold text-charcoal">Complete Your Order</h3>
+          <p class="text-xs text-charcoal-light">Encrypted checkout &bull; No card or UPI PIN details are ever stored</p>
+        </div>
+        <button type="button" onclick="closeModal('checkoutModal')" class="w-9 h-9 rounded-full bg-ivory-dark hover:bg-blush flex items-center justify-center text-charcoal text-lg">
+          &times;
+        </button>
+      </div>
+
+      <div id="checkoutBody" class="p-6 sm:p-8 overflow-y-auto">
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-6">
+          <!-- Customer Delivery Information -->
+          <div>
+            <h4 class="text-lg font-semibold text-charcoal mb-3">1. Delivery Details</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
+                <input type="text" id="chkName" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Mobile Number (10 digits) *</label>
+                <input type="tel" id="chkMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-charcoal mb-1">Complete Delivery Address *</label>
+                <input type="text" id="chkAddress" required placeholder="House/Flat No., Building, Street, Landmark" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">City *</label>
+                <input type="text" id="chkCity" required placeholder="e.g., Bengaluru" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1">State *</label>
+                  <input type="text" id="chkState" required placeholder="Karnataka" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1">PIN Code *</label>
+                  <input type="text" id="chkPincode" required pattern="[0-9]{6}" maxlength="6" placeholder="560001" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-charcoal mb-1">Order Notes (Optional)</label>
+                <input type="text" id="chkNotes" placeholder="Gift message, delivery timing preference, etc." class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Review Snapshot -->
+          <div class="bg-white p-4 rounded-2xl border border-charcoal/10">
+            <h4 class="text-sm font-semibold text-charcoal mb-2">2. Selected Items Summary</h4>
+            <div id="checkoutItemsSnapshot" class="space-y-1.5 text-xs text-charcoal-light max-h-36 overflow-y-auto"></div>
+            <div class="flex justify-between font-bold text-sm text-charcoal pt-2 mt-2 border-t border-charcoal/10">
+              <span>Total Amount</span>
+              <span id="checkoutTotalDisplay">₹0</span>
+            </div>
+          </div>
+
+          <!-- Payment Option Selection -->
+          <div>
+            <h4 class="text-lg font-semibold text-charcoal mb-3">3. Payment Method</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 p-4 rounded-2xl border border-charcoal/15 bg-white cursor-pointer hover:border-sage">
+                <input type="radio" name="paymentMethod" value="UPI Online Payment" checked onchange="toggleUpiPanel(true)" class="mt-1 accent-charcoal" />
+                <div>
+                  <span class="text-sm font-semibold text-charcoal block">UPI Online Payment</span>
+                  <span class="text-xs text-charcoal-light">Instant payment via GPay, PhonePe, Paytm or BHIM QR</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-4 rounded-2xl border border-charcoal/15 bg-white cursor-pointer hover:border-sage">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" onchange="toggleUpiPanel(false)" class="mt-1 accent-charcoal" />
+                <div>
+                  <span class="text-sm font-semibold text-charcoal block">Cash on Delivery (COD)</span>
+                  <span class="text-xs text-charcoal-light">Pay in cash or UPI upon doorstep delivery</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Secure UPI Gateway Simulation Box -->
+            <div id="upiPaymentBox" class="mt-4 p-5 rounded-2xl bg-sage-light/70 border border-sage/30 flex flex-col sm:flex-row items-center gap-5">
+              <!-- Minimalist Crisp SVG QR Code -->
+              <div class="bg-white p-3 rounded-2xl border border-charcoal/10 shrink-0">
+                <svg class="w-24 h-24 text-charcoal" viewBox="0 0 100 100" fill="currentColor">
+                  <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <rect x="17" y="17" width="11" height="11"/>
+                  <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <rect x="72" y="17" width="11" height="11"/>
+                  <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <rect x="17" y="72" width="11" height="11"/>
+                  <rect x="44" y="12" width="6" height="14"/>
+                  <rect x="44" y="34" width="14" height="6"/>
+                  <rect x="12" y="44" width="18" height="6"/>
+                  <rect x="38" y="48" width="12" height="12"/>
+                  <rect x="58" y="44" width="10" height="18"/>
+                  <rect x="76" y="46" width="14" height="6"/>
+                  <rect x="44" y="68" width="8" height="22"/>
+                  <rect x="60" y="72" width="16" height="8"/>
+                  <rect x="82" y="66" width="8" height="24"/>
+                </svg>
+              </div>
+              <div class="space-y-2 flex-1 w-full">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sage-dark">Verified Merchant UPI Gateway</p>
+                <p class="text-sm text-charcoal">
+                  Scan QR or pay to UPI ID: <strong class="font-mono bg-white px-2 py-0.5 rounded border border-charcoal/10">uniquepanda@upi</strong>
+                </p>
+                <div>
+                  <label class="block text-xs font-medium text-charcoal mb-1">UPI Transaction / UTR Reference ID (Optional for Demo)</label>
+                  <input type="text" id="chkUpiRef" placeholder="e.g., 432910849201 (12-digit UTR)" class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-white text-xs outline-none" />
+                </div>
+                <p class="text-[11px] text-charcoal-light">
+                  Security Notice: UNIQUE PANDA never collects or stores your UPI PIN, bank login, or card numbers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="closeModal('checkoutModal')" class="px-5 py-3 rounded-full border border-charcoal/15 text-xs font-semibold">
+              Cancel
+            </button>
+            <button type="submit" class="px-7 py-3.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-colors text-sm font-semibold shadow-zen">
+              Place Order Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: EDITABLE POLICIES & CUSTOMER CONTACT                         -->
+  <!-- ===================================================================== -->
+  <div id="policyModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-2xl rounded-[2rem] border border-charcoal/10 shadow-zen-lg overflow-hidden my-8 max-h-[88vh] flex flex-col">
+      <div class="px-6 py-4 bg-white border-b border-charcoal/10 flex items-center justify-between">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="openPolicyModal('privacy')" class="policy-nav-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-ivory-dark">Privacy</button>
+          <button type="button" onclick="openPolicyModal('terms')" class="policy-nav-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-ivory-dark">Terms</button>
+          <button type="button" onclick="openPolicyModal('shipping')" class="policy-nav-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-ivory-dark">Shipping</button>
+          <button type="button" onclick="openPolicyModal('exchange')" class="policy-nav-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-ivory-dark">7-Day Exchange</button>
+          <button type="button" onclick="openPolicyModal('refund')" class="policy-nav-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-ivory-dark">Refunds</button>
+          <button type="button" onclick="openPolicyModal('contact')" class="policy-nav-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-ivory-dark">Contact</button>
+        </div>
+        <button type="button" onclick="closeModal('policyModal')" class="w-8 h-8 rounded-full bg-ivory-dark hover:bg-blush flex items-center justify-center text-charcoal shrink-0 ml-2">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div>
+          <h3 id="modalPolicyTitle" class="text-3xl font-semibold text-charcoal">Policy Title</h3>
+          <div id="modalPolicyBody" class="mt-4 text-sm text-charcoal-light leading-relaxed whitespace-pre-line"></div>
+        </div>
+
+        <!-- Direct Contact Inquiry Form when Contact tab is active -->
+        <div id="contactSupportFormBox" class="hidden pt-5 border-t border-charcoal/10">
+          <h4 class="text-lg font-semibold text-charcoal mb-3">Send a Message to UNIQUE PANDA Support</h4>
+          <form onsubmit="submitSupportMessage(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="supName" required placeholder="Your Name" class="px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-xs outline-none" />
+              <input type="email" id="supEmail" required placeholder="Your Email or Mobile" class="px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-xs outline-none" />
+            </div>
+            <textarea id="supMsg" rows="3" required placeholder="How can we assist you with your order or product inquiry?" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-xs outline-none"></textarea>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark text-xs font-semibold">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: ADMIN AUTHENTICATION LOGIN                                   -->
+  <!-- ===================================================================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-[2rem] border border-charcoal/10 shadow-zen-lg p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-sage-dark font-semibold">Restricted Access</span>
+          <h3 class="text-2xl font-semibold text-charcoal">Administrator Sign In</h3>
+        </div>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="w-8 h-8 rounded-full bg-ivory-dark hover:bg-blush flex items-center justify-center text-charcoal">
+          &times;
+        </button>
+      </div>
+
+      <p class="text-xs text-charcoal-light leading-relaxed">
+        Sign in with your administrator credentials to manage products, manual stock, orders, reviews, and policies.
+        <span class="block mt-1 text-sage-dark font-medium">Demo Passcode: <code>admin123</code> (or Supabase Admin Email/Password if configured)</span>
+      </p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div id="supabaseEmailField" class="hidden">
+          <label class="block text-xs font-semibold text-charcoal mb-1">Admin Email (Supabase Auth)</label>
+          <input type="email" id="adminEmailInput" placeholder="admin@uniquepanda.in" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Administrator Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="Enter admin password" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm outline-none focus:border-sage" />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs text-red-600 font-medium"></p>
+        <button type="submit" class="w-full py-3 rounded-full bg-charcoal text-ivory hover:bg-sage-dark transition-colors text-xs font-semibold">
+          Access Admin Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: ADMIN ADD / EDIT PRODUCT MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="productEditorModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-2xl rounded-[2rem] border border-charcoal/10 shadow-zen-lg overflow-hidden my-8 max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-white border-b border-charcoal/10 flex items-center justify-between">
+        <h3 id="productEditorTitle" class="text-2xl font-semibold text-charcoal">Add New Product</h3>
+        <button type="button" onclick="closeModal('productEditorModal')" class="w-8 h-8 rounded-full bg-ivory-dark hover:bg-blush flex items-center justify-center text-charcoal">
+          &times;
+        </button>
+      </div>
+
+      <form id="productEditorForm" onsubmit="saveProductFromAdmin(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
+        <input type="hidden" id="editProdId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-charcoal mb-1">Product Name *</label>
+            <input type="text" id="editProdName" required placeholder="e.g., Uji Matcha Bamboo Whisk Set" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Category *</label>
+            <select id="editProdCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              <option value="Ceramics & Tea">Ceramics &amp; Tea</option>
+              <option value="Apparel & Silk">Apparel &amp; Silk</option>
+              <option value="Home & Bamboo">Home &amp; Bamboo</option>
+              <option value="Stationery & Art">Stationery &amp; Art</option>
+              <option value="Wellness & Incense">Wellness &amp; Incense</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Shop Source *</label>
+            <select id="editProdSource" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              <option value="Unique Panda Studio">Unique Panda Studio (Own Shop)</option>
+              <option value="Partner Shop">Partner Shop</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Original Price (₹) *</label>
+            <input type="number" id="editProdPrice" required min="1" step="1" placeholder="2490" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Manual Stock Quantity *</label>
+            <input type="number" id="editProdStock" required min="0" step="1" placeholder="15" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Discount Type</label>
+            <select id="editProdDiscountType" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              <option value="none">No Discount</option>
+              <option value="percent">Percentage (%)</option>
+              <option value="fixed">Fixed Amount (₹)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Discount Value (% or ₹)</label>
+            <input type="number" id="editProdDiscountValue" min="0" step="1" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Sizes / Variants (comma separated)</label>
+            <input type="text" id="editProdSizes" placeholder="Small, Medium, Large" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Colors / Finishes (comma separated)</label>
+            <input type="text" id="editProdColors" placeholder="Warm Ivory, Celadon Sage, Charcoal" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-charcoal mb-1">Product Image URL *</label>
+            <input type="url" id="editProdImage" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-charcoal mb-1">Product Description *</label>
+            <textarea id="editProdDesc" rows="3" required placeholder="Describe craftsmanship, materials, dimensions, and care..." class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-6 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-charcoal">
+              <input type="checkbox" id="editProdOutOfStock" class="accent-charcoal w-4 h-4" />
+              Manually Mark as Out of Stock
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-charcoal">
+              <input type="checkbox" id="editProdFeatured" class="accent-charcoal w-4 h-4" />
+              Feature on Homepage
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-charcoal/10">
+          <button type="button" onclick="closeModal('productEditorModal')" class="px-5 py-2.5 rounded-full border border-charcoal/15 font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark font-semibold">
+            Save Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER (NO NATIVE ALERT/CONFIRM)                -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (MODULAR STATE, E-COMMERCE, ADMIN & SUPABASE)  -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * UNIQUE PANDA — Complete Storefront & Admin Engine
+     * Designed with clean state persistence (localStorage + optional Supabase live sync).
+     */
+
+    // =========================================================================
+    // 1. INITIAL SEED DATA (USED ON FIRST VISIT BEFORE LOCAL/SUPABASE EDITS)
+    // =========================================================================
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'up-tea-01',
+        name: 'Kyoto Mist Matcha & Tea Set',
+        category: 'Ceramics & Tea',
+        shopSource: 'Unique Panda Studio',
+        price: 2990,
+        discountType: 'fixed',
+        discountValue: 500,
+        stock: 14,
+        outOfStock: false,
+        sizes: ['Standard Set (4 Pieces)', 'Ceremonial Set (6 Pieces)'],
+        colors: ['Warm Ivory Glaze', 'Moss Sage', 'Charcoal Stone'],
+        image: 'https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=900&q=80',
+        description: 'Hand-thrown stoneware matcha bowl (chawan), bamboo whisk (chasen), scoop, and ceramic whisk holder finished in our signature satin warm-ivory mineral glaze.',
+        featured: true
+      },
+      {
+        id: 'up-silk-02',
+        name: 'Sakura Drape Mulberry Silk Scarf',
+        category: 'Apparel & Silk',
+        shopSource: 'Partner Shop',
+        price: 3400,
+        discountType: 'percent',
+        discountValue: 15,
+        stock: 9,
+        outOfStock: false,
+        sizes: ['90cm x 90cm', '110cm x 110cm'],
+        colors: ['Blush Sakura', 'Ivory Cloud', 'Sage Mist'],
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80',
+        description: 'Woven from 100% pure mulberry silk by our heritage partner weavers and hand-rolled at the edges. Features subtle botanical cherry blossom motifs.',
+        featured: true
+      },
+      {
+        id: 'up-bam-03',
+        name: 'Arashiyama Smoked Bamboo Tray',
+        category: 'Home & Bamboo',
+        shopSource: 'Unique Panda Studio',
+        price: 1850,
+        discountType: 'none',
+        discountValue: 0,
+        stock: 22,
+        outOfStock: false,
+        sizes: ['Medium (36cm)', 'Large (45cm)'],
+        colors: ['Natural Smoked Bamboo', 'Charcoal Stain'],
+        image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=80',
+        description: 'Sustainably harvested Moso bamboo crafted with seamless joinery and finished with food-safe camellia seed oil for serving tea or organizing desk essentials.',
+        featured: true
+      },
+      {
+        id: 'up-art-04',
+        name: 'Washi Linen Hardbound Sketchbook',
+        category: 'Stationery & Art',
+        shopSource: 'Partner Shop',
+        price: 980,
+        discountType: 'percent',
+        discountValue: 10,
+        stock: 30,
+        outOfStock: false,
+        sizes: ['A5 (160 Pages)', 'B5 (200 Pages)'],
+        colors: ['Raw Linen', 'Sage Cloth', 'Blush Weave'],
+        image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80',
+        description: 'Lay-flat Smyth-sewn binding filled with fountain-pen friendly 120gsm cotton-washi paper. Ideal for journaling, ink brushwork, and quiet reflection.',
+        featured: true
+      },
+      {
+        id: 'up-tea-05',
+        name: 'Hojicha Cast Iron Tetsubin Teapot',
+        category: 'Ceramics & Tea',
+        shopSource: 'Partner Shop',
+        price: 4200,
+        discountType: 'fixed',
+        discountValue: 600,
+        stock: 5,
+        outOfStock: false,
+        sizes: ['650 ml', '900 ml'],
+        colors: ['Matte Charcoal', 'Forest Sage'],
+        image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=80',
+        description: 'Traditional hobnail-textured cast iron teapot with an enamel-lined interior and stainless steel infuser basket for superior heat retention.',
+        featured: false
+      },
+      {
+        id: 'up-inc-06',
+        name: 'Hinoki & Sandalwood Incense Holder',
+        category: 'Wellness & Incense',
+        shopSource: 'Unique Panda Studio',
+        price: 1290,
+        discountType: 'percent',
+        discountValue: 20,
+        stock: 18,
+        outOfStock: false,
+        sizes: ['Standard Dish (14cm)'],
+        colors: ['Blush Clay', 'Speckled Ivory'],
+        image: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=900&q=80',
+        description: 'Minimalist pebble-shaped ceramic incense burner accompanied by 20 low-smoke Hinoki cypress incense sticks.',
+        featured: false
+      },
+      {
+        id: 'up-app-07',
+        name: 'Kanso Organic Linen Haori Jacket',
+        category: 'Apparel & Silk',
+        shopSource: 'Unique Panda Studio',
+        price: 3890,
+        discountType: 'none',
+        discountValue: 0,
+        stock: 7,
+        outOfStock: false,
+        sizes: ['S / M', 'L / XL'],
+        colors: ['Charcoal Sumi', 'Oatmeal Ivory', 'Sage Leaf'],
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+        description: 'Relaxed open-front layering jacket tailored in breathable 100% European flax linen with deep side pockets and minimalist kimono-inspired sleeves.',
+        featured: false
+      },
+      {
+        id: 'up-bam-08',
+        name: 'Panda Emblem Ceramic Vase',
+        category: 'Home & Bamboo',
+        shopSource: 'Unique Panda Studio',
+        price: 1650,
+        discountType: 'fixed',
+        discountValue: 250,
+        stock: 0,
+        outOfStock: true,
+        sizes: ['18cm Tall'],
+        colors: ['Matte White & Charcoal'],
+        image: 'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=80',
+        description: 'Sculptural matte porcelain bud vase inspired by our gentle panda mascot—crafted for single cherry blossom stems or dried pampas.',
+        featured: false
+      }
+    ];
+
+    const INITIAL_REVIEWS = [
+      {
+        id: 'rev-101',
+        productId: 'up-tea-01',
+        customerName: 'Ananya Deshmukh',
+        rating: 5,
+        comment: 'The ivory glaze has such a calming matte texture. Whisking morning matcha feels like a genuine ritual now.',
+        status: 'Approved',
+        adminReply: 'Thank you so much, Ananya! Wishing you many peaceful morning tea rituals.',
+        date: '2026-10-18'
+      },
+      {
+        id: 'rev-102',
+        productId: 'up-silk-02',
+        customerName: 'Rohan Kulkarni',
+        rating: 5,
+        comment: 'Gifted the Blush Sakura scarf to my mother. Packaging was plastic-free and exquisitely minimal.',
+        status: 'Approved',
+        adminReply: '',
+        date: '2026-11-04'
+      }
+    ];
+
+    const INITIAL_ADMIN_TESTIMONIALS = [
+      {
+        id: 'cur-01',
+        author: 'Aiko & Dev — Co-Curators, UNIQUE PANDA Studio',
+        quote: 'Every ceramic bowl and bamboo tray in our studio collection is individually inspected for balance, glaze smoothness, and longevity before dispatch.'
+      },
+      {
+        id: 'cur-02',
+        author: 'Quality Assurance Desk — Partner Artisans Program',
+        quote: 'We partner directly with small-batch weaving and metalwork studios, managing stock manually so you never face unexpected backorders.'
+      }
+    ];
+
+    const INITIAL_POLICIES = {
+      privacy: {
+        title: 'Privacy Policy',
+        content: `At UNIQUE PANDA, we respect your privacy and collect only the information essential to fulfill your orders (Name, Mobile Number, Delivery Address, City, State, and PIN Code).\n\n• Payment Security: We never collect, process, or store debit/credit card numbers, CVVs, or UPI PINs on our servers. Online UPI payments are processed through verified UPI rails.\n• Data Protection: Your delivery details are shared strictly with our trusted logistics partners for shipping purposes and are never sold or rented to third parties.`
+      },
+      terms: {
+        title: 'Terms and Conditions',
+        content: `Welcome to UNIQUE PANDA. By browsing or placing an order on our storefront, you agree to the following terms:\n\n• Artisanal Variations: Many of our products are handcrafted in small batches by our studio and partner workshops. Subtle variations in ceramic glaze, wood grain, or weave are natural hallmarks of authenticity.\n• Pricing & Stock: All prices are listed in Indian Rupees (INR). Inventory is updated manually; in the rare event an item becomes unavailable after ordering, a full refund is issued immediately.`
+      },
+      shipping: {
+        title: 'Shipping and Delivery Policy',
+        content: `• Dispatch Timeline: Orders placed before 2:00 PM IST are inspected, carefully cushioned in eco-friendly packaging, and dispatched within 24–48 business hours.\n• Delivery Window: Metro cities typically receive orders within 2–4 business days; other regions across India within 4–7 business days.\n• Shipping Charges: Free insured shipping on all orders above ₹1,999. A flat ₹99 handling fee applies to orders below ₹1,999.`
+      },
+      exchange: {
+        title: '7-Day Exchange Policy',
+        content: `We offer a straightforward 7-Day Exchange Policy from the date of delivery for size variants or transit damage:\n\n• Eligibility: Items must be unused, unwashed, and returned in their original packaging with tags intact.\n• Damaged in Transit: Please record a brief unboxing video or share clear photos within 48 hours of delivery so we can arrange an immediate replacement at zero cost to you.`
+      },
+      refund: {
+        title: 'Eligible Refund Policy',
+        content: `• When Refunds Apply: Full refunds are processed if a product arrives damaged and a replacement is out of stock, or if an order is cancelled prior to dispatch.\n• Refund Timeline: Once approved by our admin team, refunds for UPI orders are credited back to your original UPI ID/bank account within 3–5 business days. For Cash on Delivery orders, refunds are transferred via UPI/NEFT upon bank detail confirmation.`
+      },
+      contact: {
+        title: 'Contact and Customer Support',
+        content: `Our studio concierge is available Monday to Saturday, 10:00 AM – 6:30 PM IST.\n\n• Email: support@uniquepanda.in\n• Phone / WhatsApp Concierge: +91 98450 12340\n• Studio Address: No. 14, Bamboo Grove Lane, Indiranagar, Bengaluru, Karnataka 560038, India.`
+      }
+    };
+
+    const CATEGORIES = [
+      { name: 'All', subtitle: 'Full Collection', icon: '✦' },
+      { name: 'Ceramics & Tea', subtitle: 'Matcha & Stoneware', icon: '🍵' },
+      { name: 'Apparel & Silk', subtitle: 'Haori & Mulberry Silk', icon: '👘' },
+      { name: 'Home & Bamboo', subtitle: 'Trays & Vessels', icon: '🎋' },
+      { name: 'Stationery & Art', subtitle: 'Washi & Brushes', icon: '🖌️' },
+      { name: 'Wellness & Incense', subtitle: 'Hinoki & Calm', icon: '🌸' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE / SUPABASE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      PRODUCTS: 'up_products_v1',
+      ORDERS: 'up_orders_v1',
+      REVIEWS: 'up_reviews_v1',
+      TESTIMONIALS: 'up_testimonials_v1',
+      POLICIES: 'up_policies_v1',
+      CART: 'up_cart_v1',
+      ADMIN_AUTH: 'up_admin_auth_v1',
+      SUPABASE_CFG: 'up_supabase_cfg_v1'
+    };
+
+    let state = {
+      products: JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || INITIAL_PRODUCTS,
+      orders: JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [
+        {
+          id: 'UP-2026-8412',
+          customerName: 'Kavya Nair',
+          mobile: '9845123456',
+          address: '402, Lotus Serenity Apartments, 12th Main, Indiranagar',
+          city: 'Bengaluru',
+          state: 'Karnataka',
+          pincode: '560038',
+          items: [
+            { productId: 'up-tea-01', name: 'Kyoto Mist Matcha & Tea Set', size: 'Standard Set (4 Pieces)', color: 'Warm Ivory Glaze', qty: 1, unitPrice: 2490 }
+          ],
+          subtotal: 2490,
+          shipping: 0,
+          total: 2490,
+          paymentMethod: 'UPI Online Payment',
+          paymentStatus: 'Paid',
+          upiRef: '432910847112',
+          orderStatus: 'Confirmed',
+          notes: 'Please include a small gift note.',
+          createdAt: new Date(Date.now() - 86400000).toISOString()
+        }
+      ],
+      reviews: JSON.parse(localStorage.getItem(STORAGE_KEYS.REVIEWS)) || INITIAL_REVIEWS,
+      testimonials: JSON.parse(localStorage.getItem(STORAGE_KEYS.TESTIMONIALS)) || INITIAL_ADMIN_TESTIMONIALS,
+      policies: JSON.parse(localStorage.getItem(STORAGE_KEYS.POLICIES)) || INITIAL_POLICIES,
+      cart: JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [],
+      isAdmin: sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true',
+      filters: {
+        category: 'All',
+        search: '',
+        discountOnly: false,
+        source: 'All',
+        sort: 'featured'
+      },
+      supabaseConfig: JSON.parse(localStorage.getItem(STORAGE_KEYS.SUPABASE_CFG)) || { url: '', anonKey: '' }
+    };
+
+    let supabaseClient = null;
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+      localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(state.reviews));
+      localStorage.setItem(STORAGE_KEYS.TESTIMONIALS, JSON.stringify(state.testimonials));
+      localStorage.setItem(STORAGE_KEYS.POLICIES, JSON.stringify(state.policies));
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+    }
+
+    // Initialize optional Supabase client if configured by administrator
+    async function initSupabaseIfConfigured() {
+      if (state.supabaseConfig.url && state.supabaseConfig.anonKey && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(state.supabaseConfig.url, state.supabaseConfig.anonKey);
+          document.getElementById('dbConnectionBadge').textContent = 'Storage: Supabase Live Connected';
+          document.getElementById('supabaseEmailField').classList.remove('hidden');
+
+          // Fetch live products & approved reviews if tables exist
+          const { data: remoteProducts, error: prodErr } = await supabaseClient.from('products').select('*');
+          if (!prodErr && remoteProducts && remoteProducts.length > 0) {
+            state.products = remoteProducts.map(p => ({
+              id: p.id,
+              name: p.name,
+              category: p.category,
+              shopSource: p.shop_source,
+              price: Number(p.price),
+              discountType: p.discount_type || 'none',
+              discountValue: Number(p.discount_value || 0),
+              stock: Number(p.stock || 0),
+              outOfStock: Boolean(p.out_of_stock),
+              sizes: p.sizes || ['Standard'],
+              colors: p.colors || ['Natural'],
+              image: p.image,
+              description: p.description,
+              featured: Boolean(p.featured)
+            }));
+            persistState();
+            renderCatalog();
+          }
+        } catch (err) {
+          console.warn('Supabase sync fallback to local storage:', err);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. PRICING & DISCOUNT HELPER ENGINE
+    // =========================================================================
+    function calculateProductPricing(product) {
+      const original = Number(product.price) || 0;
+      let finalPrice = original;
+      let badgeText = '';
+
+      if (product.discountType === 'percent' && product.discountValue > 0) {
+        finalPrice = Math.max(0, Math.round(original * (1 - product.discountValue / 100)));
+        badgeText = `${product.discountValue}% OFF`;
+      } else if (product.discountType === 'fixed' && product.discountValue > 0) {
+        finalPrice = Math.max(0, original - Number(product.discountValue));
+        badgeText = `SAVE ₹${Number(product.discountValue).toLocaleString('en-IN')}`;
+      }
+
+      const hasDiscount = finalPrice < original;
+      const savingsAmount = original - finalPrice;
+      const discountPercentage = original > 0 ? Math.round((savingsAmount / original) * 100) : 0;
+
+      return { original, finalPrice, hasDiscount, savingsAmount, discountPercentage, badgeText };
+    }
+
+    function formatINR(amount) {
+      return '₹' + Number(amount || 0).toLocaleString('en-IN');
+    }
+
+    // =========================================================================
+    // 4. STOREFRONT RENDERING (HERO, CATEGORIES, CATALOG, TESTIMONIALS)
+    // =========================================================================
+    function updateHeroSpotlight() {
+      const heroProduct = state.products[0];
+      if (!heroProduct) return;
+      const pricing = calculateProductPricing(heroProduct);
+      document.getElementById('heroVideoProductTitle').textContent = heroProduct.name;
+      document.getElementById('heroVideoProductPrice').textContent = formatINR(pricing.finalPrice);
+    }
+
+    function openHeroProduct() {
+      const heroProduct = state.products[0];
+      if (heroProduct) {
+        openProductDetail(heroProduct.id);
+      }
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryGrid');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.filters.category === cat.name;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.name}')"
+            class="text-left p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
+              isActive
+                ? 'bg-charcoal text-ivory border-charcoal shadow-zen'
+                : 'bg-white/90 text-charcoal border-charcoal/10 hover:border-sage hover:bg-white'
+            }"
+          >
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base ${
+              isActive ? 'bg-ivory/15' : 'bg-ivory-dark'
+            }">
+              ${cat.icon}
+            </span>
+            <div>
+              <p class="font-semibold text-sm leading-tight">${cat.name}</p>
+              <p class="text-[11px] mt-0.5 ${isActive ? 'text-ivory/75' : 'text-charcoal-muted'}">${cat.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredProducts() {
+      return state.products
+        .filter(p => {
+          if (state.filters.category !== 'All' && p.category !== state.filters.category) return false;
+          if (state.filters.source !== 'All' && p.shopSource !== state.filters.source) return false;
+          if (state.filters.discountOnly) {
+            const pricing = calculateProductPricing(p);
+            if (!pricing.hasDiscount) return false;
+          }
+          if (state.filters.search.trim() !== '') {
+            const q = state.filters.search.toLowerCase();
+            const matchName = p.name.toLowerCase().includes(q);
+            const matchCat = p.category.toLowerCase().includes(q);
+            const matchDesc = p.description.toLowerCase().includes(q);
+            if (!matchName && !matchCat && !matchDesc) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const pa = calculateProductPricing(a);
+          const pb = calculateProductPricing(b);
+          if (state.filters.sort === 'price-asc') return pa.finalPrice - pb.finalPrice;
+          if (state.filters.sort === 'price-desc') return pb.finalPrice - pa.finalPrice;
+          if (state.filters.sort === 'discount') return pb.discountPercentage - pa.discountPercentage;
+          return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const filtered = getFilteredProducts();
+
+      // Update filter summary bar
+      const summaryBar = document.getElementById('activeFilterSummary');
+      const summaryText = document.getElementById('filterSummaryText');
+      const activeParts = [];
+      if (state.filters.category !== 'All') activeParts.push(`Category: ${state.filters.category}`);
+      if (state.filters.discountOnly) activeParts.push('Seasonal Offers Only');
+      if (state.filters.source !== 'All') activeParts.push(`Shop: ${state.filters.source}`);
+      if (state.filters.search.trim()) activeParts.push(`Search: "${state.filters.search}"`);
+
+      if (activeParts.length > 0) {
+        summaryBar.classList.remove('hidden');
+        summaryText.textContent = `Showing ${filtered.length} result(s) • ${activeParts.join(' • ')}`;
+      } else {
+        summaryBar.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        const pricing = calculateProductPricing(product);
+        const isOut = product.outOfStock || product.stock <= 0;
+        const approvedReviews = state.reviews.filter(r => r.productId === product.id && r.status === 'Approved');
+        const avgRating = approvedReviews.length
+          ? (approvedReviews.reduce((acc, r) => acc + r.rating, 0) / approvedReviews.length).toFixed(1)
+          : null;
+
+        return `
+          <article class="group bg-white rounded-[1.75rem] border border-charcoal/10 overflow-hidden shadow-zen hover:shadow-zen-lg transition-all flex flex-col justify-between">
+            <div>
+              <!-- Image Container -->
+              <div onclick="openProductDetail('${product.id}')" class="relative aspect-[4/4] bg-ivory-dark overflow-hidden cursor-pointer">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/600x600/F2EDE4/232625?text=UNIQUE+PANDA'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isOut ? 'opacity-60 grayscale-[35%]' : ''}"
+                />
+
+                <!-- Top Badges -->
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-start justify-between gap-2">
+                  <div class="flex flex-col gap-1.5">
+                    ${pricing.hasDiscount && !isOut ? `
+                      <span class="px-2.5 py-1 rounded-full bg-blush text-charcoal text-[11px] font-bold tracking-wide shadow-xs">
+                        ${pricing.badgeText}
+                      </span>
+                    ` : ''}
+                    ${isOut ? `
+                      <span class="px-2.5 py-1 rounded-full bg-charcoal text-ivory text-[11px] font-semibold">
+                        Out of Stock
+                      </span>
+                    ` : product.stock <= 5 ? `
+                      <span class="px-2.5 py-1 rounded-full bg-ivory/95 text-sage-dark text-[11px] font-semibold">
+                        Only ${product.stock} left
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <span class="px-2.5 py-1 rounded-full bg-ivory/90 backdrop-blur-xs text-charcoal text-[10px] font-medium">
+                    ${product.shopSource === 'Unique Panda Studio' ? 'Studio' : 'Partner'}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between text-[11px] text-charcoal-muted">
+                  <span>${product.category}</span>
+                  ${avgRating ? `<span class="text-charcoal font-semibold">★ ${avgRating} (${approvedReviews.length})</span>` : '<span>New Arrival</span>'}
+                </div>
+
+                <h3 onclick="openProductDetail('${product.id}')" class="text-xl font-semibold text-charcoal hover:text-sage-dark cursor-pointer leading-snug">
+                  ${product.name}
+                </h3>
+
+                <p class="text-xs text-charcoal-light line-clamp-2 leading-relaxed">
+                  ${product.description}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer: Price & Quick Action -->
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-base font-bold text-charcoal">${formatINR(pricing.finalPrice)}</span>
+                  ${pricing.hasDiscount ? `
+                    <span class="text-xs text-charcoal-muted line-through">${formatINR(pricing.original)}</span>
+                  ` : ''}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openProductDetail('${product.id}')"
+                class="px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
+                  isOut
+                    ? 'bg-ivory-dark text-charcoal-muted hover:bg-charcoal hover:text-ivory'
+                    : 'bg-charcoal text-ivory hover:bg-sage-dark'
+                }"
+              >
+                ${isOut ? 'View Details' : 'Select Options'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAdminTestimonials() {
+      const container = document.getElementById('adminTestimonialsContainer');
+      container.innerHTML = state.testimonials.map(item => `
+        <div class="p-4 rounded-2xl bg-ivory border border-charcoal/10 space-y-1.5">
+          <p class="text-sm text-charcoal italic leading-relaxed">"${item.quote}"</p>
+          <p class="text-xs font-semibold text-sage-dark">— ${item.author}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. FILTER & SEARCH HANDLERS
+    // =========================================================================
+    function selectCategory(catName) {
+      state.filters.category = catName;
+      document.getElementById('catalogHeading').textContent = catName === 'All' ? 'All Curated Products' : catName;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function handleSearch(query) {
+      state.filters.search = query;
+      renderCatalog();
+    }
+
+    function toggleDiscountFilter() {
+      state.filters.discountOnly = !state.filters.discountOnly;
+      const btn = document.getElementById('discountFilterBtn');
+      if (state.filters.discountOnly) {
+        btn.classList.add('bg-blush', 'border-blush', 'font-semibold');
+      } else {
+        btn.classList.remove('bg-blush', 'border-blush', 'font-semibold');
+      }
+      renderCatalog();
+    }
+
+    function filterDiscountOnly() {
+      state.filters.discountOnly = true;
+      const btn = document.getElementById('discountFilterBtn');
+      btn.classList.add('bg-blush', 'border-blush', 'font-semibold');
+      renderCatalog();
+      scrollToSection('catalog');
+    }
+
+    function handleSourceFilter(val) {
+      state.filters.source = val;
+      renderCatalog();
+    }
+
+    function handleSort(val) {
+      state.filters.sort = val;
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.filters = { category: 'All', search: '', discountOnly: false, source: 'All', sort: 'featured' };
+      document.getElementById('headerSearchInput').value = '';
+      document.getElementById('sourceFilterSelect').value = 'All';
+      document.getElementById('sortSelect').value = 'featured';
+      document.getElementById('discountFilterBtn').classList.remove('bg-blush', 'border-blush', 'font-semibold');
+      document.getElementById('catalogHeading').textContent = 'All Curated Products';
+      renderCategories();
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 6. PRODUCT DETAIL MODAL & GENUINE CUSTOMER REVIEWS
+    // =========================================================================
+    let activeDetailSelections = { size: '', color: '', qty: 1 };
+
+    function openProductDetail(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const pricing = calculateProductPricing(product);
+      const isOut = product.outOfStock || product.stock <= 0;
+      activeDetailSelections = {
+        size: product.sizes[0] || 'Standard',
+        color: product.colors[0] || 'Natural',
+        qty: 1
+      };
+
+      document.getElementById('modalProductSourceBadge').textContent =
+        product.shopSource === 'Unique Panda Studio'
+          ? 'Crafted by Unique Panda Studio'
+          : 'Curated Partner Shop Creation';
+
+      const approvedReviews = state.reviews.filter(r => r.productId === product.id && r.status === 'Approved');
+
+      const container = document.getElementById('productDetailContent');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <!-- Product Photo -->
+          <div class="md:col-span-6">
+            <div class="rounded-3xl overflow-hidden bg-ivory-dark border border-charcoal/10 aspect-square">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='https://placehold.co/600x600/F2EDE4/232625?text=UNIQUE+PANDA'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Product Info & Variant Selector -->
+          <div class="md:col-span-6 space-y-5">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-sage-dark font-semibold">${product.category}</span>
+              <h2 class="text-3xl font-semibold text-charcoal mt-1">${product.name}</h2>
+            </div>
+
+            <!-- Pricing -->
+            <div class="flex items-center gap-3">
+              <span class="text-2xl font-bold text-charcoal">${formatINR(pricing.finalPrice)}</span>
+              ${pricing.hasDiscount ? `
+                <span class="text-base text-charcoal-muted line-through">${formatINR(pricing.original)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blush text-charcoal text-xs font-bold">${pricing.badgeText}</span>
+              ` : ''}
+            </div>
+
+            <!-- Stock Status -->
+            <div>
+              ${isOut ? `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold">
+                  Currently Out of Stock
+                </span>
+              ` : `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-semibold">
+                  ● In Stock (${product.stock} available)
+                </span>
+              `}
+            </div>
+
+            <p class="text-sm text-charcoal-light leading-relaxed">${product.description}</p>
+
+            <!-- Size / Variant Selection -->
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-2">Select Size / Variant</label>
+              <div class="flex flex-wrap gap-2" id="detailSizeOptions">
+                ${product.sizes.map((s, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectDetailVariant('size', '${s.replace(/'/g, "\\'")}', this)"
+                    class="detail-size-btn px-3.5 py-2 rounded-xl border text-xs font-medium transition-all ${
+                      idx === 0 ? 'bg-charcoal text-ivory border-charcoal' : 'bg-white text-charcoal border-charcoal/15 hover:border-sage'
+                    }"
+                  >${s}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Color / Finish Selection -->
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-2">Select Color / Finish</label>
+              <div class="flex flex-wrap gap-2" id="detailColorOptions">
+                ${product.colors.map((c, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectDetailVariant('color', '${c.replace(/'/g, "\\'")}', this)"
+                    class="detail-color-btn px-3.5 py-2 rounded-xl border text-xs font-medium transition-all ${
+                      idx === 0 ? 'bg-charcoal text-ivory border-charcoal' : 'bg-white text-charcoal border-charcoal/15 hover:border-sage'
+                    }"
+                  >${c}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quantity & Add to Bag -->
+            <div class="flex items-center gap-3 pt-2">
+              <div class="flex items-center border border-charcoal/15 bg-white rounded-full px-3 py-2">
+                <button type="button" onclick="adjustDetailQty(-1, ${product.stock})" class="w-6 h-6 text-charcoal font-bold">-</button>
+                <span id="detailQtyValue" class="w-8 text-center text-sm font-semibold">1</span>
+                <button type="button" onclick="adjustDetailQty(1, ${product.stock})" class="w-6 h-6 text-charcoal font-bold">+</button>
+              </div>
+
+              <button
+                type="button"
+                ${isOut ? 'disabled' : ''}
+                onclick="addToCartFromModal('${product.id}')"
+                class="flex-1 py-3.5 px-6 rounded-full text-sm font-semibold transition-colors ${
+                  isOut
+                    ? 'bg-ivory-dark text-charcoal-muted cursor-not-allowed'
+                    : 'bg-charcoal text-ivory hover:bg-sage-dark shadow-zen'
+                }"
+              >
+                ${isOut ? 'Out of Stock' : 'Add to Shopping Bag'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Genuine Customer Reviews Section -->
+        <div class="pt-8 border-t border-charcoal/10 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-7 space-y-4">
+            <h3 class="text-2xl font-semibold text-charcoal">Customer Reviews (${approvedReviews.length})</h3>
+            ${approvedReviews.length === 0 ? `
+              <p class="text-xs text-charcoal-light bg-white p-4 rounded-2xl border border-charcoal/10">
+                No published reviews for this piece yet. Share your genuine experience after trying it!
+              </p>
+            ` : approvedReviews.map(rev => `
+              <div class="bg-white p-4 rounded-2xl border border-charcoal/10 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-charcoal">${rev.customerName}</span>
+                  <span class="text-xs text-amber-600 font-bold">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}</span>
+                </div>
+                <p class="text-xs text-charcoal-light leading-relaxed">${rev.comment}</p>
+                ${rev.adminReply ? `
+                  <div class="mt-2 pl-3 border-l-2 border-sage text-[11px] text-sage-dark bg-sage-light/40 p-2 rounded-r-xl">
+                    <strong>UNIQUE PANDA Response:</strong> ${rev.adminReply}
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Submit Genuine Review Form -->
+          <div class="md:col-span-5 bg-white p-5 rounded-2xl border border-charcoal/10 space-y-3 self-start">
+            <h4 class="text-lg font-semibold text-charcoal">Write a Review</h4>
+            <p class="text-[11px] text-charcoal-light">All customer reviews are moderated by our team for authenticity before publishing.</p>
+            <form onsubmit="submitCustomerReview(event, '${product.id}')" class="space-y-3">
+              <input type="text" id="revCustomerName" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-ivory text-xs outline-none" />
+              <select id="revCustomerRating" class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-ivory text-xs outline-none">
+                <option value="5">★★★★★ (5 — Exceptional)</option>
+                <option value="4">★★★★☆ (4 — Very Good)</option>
+                <option value="3">★★★☆☆ (3 — Good)</option>
+                <option value="2">★★☆☆☆ (2 — Fair)</option>
+                <option value="1">★☆☆☆☆ (1 — Needs Improvement)</option>
+              </select>
+              <textarea id="revCustomerComment" rows="3" required placeholder="Share your honest thoughts on quality, finish, and packaging..." class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-ivory text-xs outline-none"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-full bg-sage-dark text-ivory hover:bg-charcoal text-xs font-semibold">
+                Submit Review
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('productDetailModal').classList.remove('hidden');
+    }
+
+    function selectDetailVariant(type, value, btnEl) {
+      activeDetailSelections[type] = value;
+      const selector = type === 'size' ? '.detail-size-btn' : '.detail-color-btn';
+      document.querySelectorAll(selector).forEach(b => {
+        b.classList.remove('bg-charcoal', 'text-ivory', 'border-charcoal');
+        b.classList.add('bg-white', 'text-charcoal', 'border-charcoal/15');
+      });
+      btnEl.classList.remove('bg-white', 'text-charcoal', 'border-charcoal/15');
+      btnEl.classList.add('bg-charcoal', 'text-ivory', 'border-charcoal');
+    }
+
+    function adjustDetailQty(delta, maxStock) {
+      const next = activeDetailSelections.qty + delta;
+      if (next >= 1 && next <= Math.max(1, maxStock)) {
+        activeDetailSelections.qty = next;
+        document.getElementById('detailQtyValue').textContent = next;
+      }
+    }
+
+    function submitCustomerReview(e, productId) {
+      e.preventDefault();
+      const name = document.getElementById('revCustomerName').value.trim();
+      const rating = Number(document.getElementById('revCustomerRating').value);
+      const comment = document.getElementById('revCustomerComment').value.trim();
+
+      const newRev = {
+        id: 'rev-' + Date.now(),
+        productId,
+        customerName: name,
+        rating,
+        comment,
+        status: 'Pending',
+        adminReply: '',
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      state.reviews.unshift(newRev);
+      persistState();
+      e.target.reset();
+      showToast('Thank you! Your review has been submitted for moderator approval.');
+    }
+
+    // =========================================================================
+    // 7. SHOPPING CART & CHECKOUT ENGINE
+    // =========================================================================
+    function addToCartFromModal(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || product.outOfStock || product.stock <= 0) return;
+
+      const key = `${product.id}__${activeDetailSelections.size}__${activeDetailSelections.color}`;
+      const existing = state.cart.find(item => item.key === key);
+
+      if (existing) {
+        existing.qty = Math.min(product.stock, existing.qty + activeDetailSelections.qty);
+      } else {
+        state.cart.push({
+          key,
+          productId: product.id,
+          size: activeDetailSelections.size,
+          color: activeDetailSelections.color,
+          qty: activeDetailSelections.qty
+        });
+      }
+
+      persistState();
+      updateCartUI();
+      closeModal('productDetailModal');
+      toggleCartDrawer(true);
+      showToast(`Added "${product.name}" to your bag.`);
+    }
+
+    function updateCartItemQty(key, delta) {
+      const itemIndex = state.cart.findIndex(i => i.key === key);
+      if (itemIndex === -1) return;
+
+      const item = state.cart[itemIndex];
+      const product = state.products.find(p => p.id === item.productId);
+      const maxStock = product ? product.stock : 10;
+
+      const newQty = item.qty + delta;
+      if (newQty <= 0) {
+        state.cart.splice(itemIndex, 1);
+      } else if (newQty <= maxStock) {
+        item.qty = newQty;
+      } else {
+        showToast(`Only ${maxStock} units available in stock.`);
+      }
+
+      persistState();
+      updateCartUI();
+    }
+
+    function removeCartItem(key) {
+      state.cart = state.cart.filter(i => i.key !== key);
+      persistState();
+      updateCartUI();
+    }
+
+    function computeCartTotals() {
+      let originalTotal = 0;
+      let discountedSubtotal = 0;
+      let totalCount = 0;
+
+      const enrichedItems = state.cart
+        .map(item => {
+          const product = state.products.find(p => p.id === item.productId);
+          if (!product) return null;
+          const pricing = calculateProductPricing(product);
+          originalTotal += pricing.original * item.qty;
+          discountedSubtotal += pricing.finalPrice * item.qty;
+          totalCount += item.qty;
+          return {
+            ...item,
+            product,
+            unitOriginal: pricing.original,
+            unitPrice: pricing.finalPrice
+          };
+        })
+        .filter(Boolean);
+
+      const savings = originalTotal - discountedSubtotal;
+      const shipping = discountedSubtotal === 0 || discountedSubtotal >= 1999 ? 0 : 99;
+      const finalTotal = discountedSubtotal + shipping;
+
+      return { enrichedItems, originalTotal, discountedSubtotal, savings, shipping, finalTotal, totalCount };
+    }
+
+    function updateCartUI() {
+      const totals = computeCartTotals();
+      document.getElementById('cartCountBadge').textContent = totals.totalCount;
+      document.getElementById('cartDrawerSubtitle').textContent = `${totals.totalCount} curated item(s)`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooterSection');
+
+      if (totals.enrichedItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <p class="font-editorial text-2xl text-charcoal">Your bag is quietly empty</p>
+            <p class="text-xs text-charcoal-light">Explore our ceramics, silk scarves, and bamboo creations.</p>
+            <button type="button" onclick="toggleCartDrawer(false); scrollToSection('catalog')" class="mt-2 px-5 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-semibold">
+              Browse Storefront
+            </button>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = totals.enrichedItems.map(item => `
+        <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-charcoal/10">
+          <img src="${item.product.image}" alt="${item.product.name}" class="w-20 h-20 rounded-xl object-cover bg-ivory-dark shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-sm font-semibold text-charcoal truncate">${item.product.name}</h4>
+              <button type="button" onclick="removeCartItem('${item.key}')" class="text-xs text-charcoal-muted hover:text-red-600">Remove</button>
+            </div>
+            <p class="text-[11px] text-charcoal-muted mt-0.5">${item.size} &bull; ${item.color}</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center border border-charcoal/15 rounded-full px-2 py-0.5 text-xs">
+                <button type="button" onclick="updateCartItemQty('${item.key}', -1)" class="px-1.5 font-bold">-</button>
+                <span class="px-2 font-semibold">${item.qty}</span>
+                <button type="button" onclick="updateCartItemQty('${item.key}', 1)" class="px-1.5 font-bold">+</button>
+              </div>
+              <span class="text-sm font-bold text-charcoal">${formatINR(item.unitPrice * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cartOriginalTotal').textContent = formatINR(totals.originalTotal);
+      document.getElementById('cartSavingsTotal').textContent = `-${formatINR(totals.savings)}`;
+      document.getElementById('cartShippingFee').textContent = totals.shipping === 0 ? 'Free' : formatINR(totals.shipping);
+      document.getElementById('cartFinalTotal').textContent = formatINR(totals.finalTotal);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function openCheckoutModal() {
+      const totals = computeCartTotals();
+      if (totals.enrichedItems.length === 0) return;
+
+      toggleCartDrawer(false);
+      document.getElementById('checkoutItemsSnapshot').innerHTML = totals.enrichedItems
+        .map(i => `<div class="flex justify-between"><span>${i.product.name} (${i.size}, ${i.color}) &times; ${i.qty}</span><span class="font-semibold text-charcoal">${formatINR(i.unitPrice * i.qty)}</span></div>`)
+        .join('');
+      document.getElementById('checkoutTotalDisplay').textContent = formatINR(totals.finalTotal);
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function toggleUpiPanel(showUpi) {
+      const box = document.getElementById('upiPaymentBox');
+      if (showUpi) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const totals = computeCartTotals();
+      if (totals.enrichedItems.length === 0) return;
+
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const upiRef = document.getElementById('chkUpiRef').value.trim();
+
+      const orderId = 'UP-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const newOrder = {
+        id: orderId,
+        customerName: document.getElementById('chkName').value.trim(),
+        mobile: document.getElementById('chkMobile').value.trim(),
+        address: document.getElementById('chkAddress').value.trim(),
+        city: document.getElementById('chkCity').value.trim(),
+        state: document.getElementById('chkState').value.trim(),
+        pincode: document.getElementById('chkPincode').value.trim(),
+        items: totals.enrichedItems.map(i => ({
+          productId: i.productId,
+          name: i.product.name,
+          size: i.size,
+          color: i.color,
+          qty: i.qty,
+          unitPrice: i.unitPrice
+        })),
+        subtotal: totals.discountedSubtotal,
+        shipping: totals.shipping,
+        total: totals.finalTotal,
+        paymentMethod,
+        paymentStatus: paymentMethod === 'UPI Online Payment' && upiRef ? 'Paid' : 'Pending',
+        upiRef: paymentMethod === 'UPI Online Payment' ? (upiRef || 'Awaiting Verification') : 'N/A (COD)',
+        orderStatus: 'New',
+        notes: document.getElementById('chkNotes').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      // Deduct manual stock for ordered products
+      newOrder.items.forEach(orderedItem => {
+        const prod = state.products.find(p => p.id === orderedItem.productId);
+        if (prod) {
+          prod.stock = Math.max(0, prod.stock - orderedItem.qty);
+          if (prod.stock === 0) prod.outOfStock = true;
+        }
+      });
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      persistState();
+      updateCartUI();
+      renderCatalog();
+
+      // Optional Supabase insert
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('orders').insert([{
+            id: newOrder.id,
+            customer_name: newOrder.customerName,
+            mobile: newOrder.mobile,
+            address: newOrder.address,
+            city: newOrder.city,
+            state: newOrder.state,
+            pincode: newOrder.pincode,
+            items: newOrder.items,
+            subtotal: newOrder.subtotal,
+            total: newOrder.total,
+            payment_method: newOrder.paymentMethod,
+            payment_status: newOrder.paymentStatus,
+            upi_ref: newOrder.upiRef,
+            order_status: newOrder.orderStatus,
+            notes: newOrder.notes
+          }]);
+        } catch (err) {
+          console.warn('Supabase order sync note:', err);
+        }
+      }
+
+      // Show instant Order Confirmation Receipt inside Checkout Modal
+      document.getElementById('checkoutBody').innerHTML = `
+        <div class="text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-sage-light text-sage-dark mx-auto flex items-center justify-center text-3xl">
+            ✓
+          </div>
+          <span class="text-xs uppercase tracking-widest text-sage-dark font-semibold">Order Confirmed</span>
+          <h3 class="text-3xl font-semibold text-charcoal">Thank You, ${newOrder.customerName}</h3>
+          <p class="text-sm text-charcoal-light max-w-md mx-auto">
+            Your order <strong>${newOrder.id}</strong> has been received by our studio desk. We will send dispatch updates to <strong>${newOrder.mobile}</strong>.
+          </p>
+          <div class="bg-white p-5 rounded-2xl border border-charcoal/10 text-left max-w-md mx-auto text-xs space-y-2">
+            <div class="flex justify-between"><span class="text-charcoal-muted">Order ID:</span><strong class="font-mono">${newOrder.id}</strong></div>
+            <div class="flex justify-between"><span class="text-charcoal-muted">Payment Method:</span><strong>${newOrder.paymentMethod}</strong></div>
+            <div class="flex justify-between"><span class="text-charcoal-muted">Total Payable:</span><strong>${formatINR(newOrder.total)}</strong></div>
+            <div class="pt-2 border-t border-charcoal/10 text-charcoal-light">
+              <strong>Delivery Address:</strong> ${newOrder.address}, ${newOrder.city}, ${newOrder.state} - ${newOrder.pincode}
+            </div>
+          </div>
+          <div class="pt-4">
+            <button type="button" onclick="resetCheckoutAndClose()" class="px-7 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold">
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetCheckoutAndClose() {
+      closeModal('checkoutModal');
+      // Reload clean checkout form for future orders
+      window.location.reload();
+    }
+
+    // =========================================================================
+    // 8. POLICIES & CONTACT MODAL
+    // =========================================================================
+    function openPolicyModal(slug) {
+      const policy = state.policies[slug] || state.policies.privacy;
+      document.getElementById('modalPolicyTitle').textContent = policy.title;
+      document.getElementById('modalPolicyBody').textContent = policy.content;
+
+      const contactFormBox = document.getElementById('contactSupportFormBox');
+      if (slug === 'contact') contactFormBox.classList.remove('hidden');
+      else contactFormBox.classList.add('hidden');
+
+      document.getElementById('policyModal').classList.remove('hidden');
+    }
+
+    function submitSupportMessage(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Your message has been sent to UNIQUE PANDA Customer Support.');
+    }
+
+    // =========================================================================
+    // 9. ADMIN AUTHENTICATION & FULL DASHBOARD CONTROLS
+    // =========================================================================
+    function openAdminEntry() {
+      if (state.isAdmin) {
+        showAdminDashboard();
+      } else {
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPasswordInput').value;
+      const email = document.getElementById('adminEmailInput').value;
+      const errEl = document.getElementById('adminLoginError');
+
+      // If Supabase Auth email is entered, try Supabase Auth first
+      if (supabaseClient && email) {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+        if (!error) {
+          state.isAdmin = true;
+          sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+          closeModal('adminLoginModal');
+          showAdminDashboard();
+          return;
+        }
+      }
+
+      // Built-in local admin passcode check ('admin123')
+      if (pass === 'admin123') {
+        state.isAdmin = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+        closeModal('adminLoginModal');
+        showAdminDashboard();
+        showToast('Signed in to UNIQUE PANDA Admin Console.');
+      } else {
+        errEl.textContent = 'Invalid administrator credentials. Use demo passcode: admin123';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('storefrontView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      document.getElementById('adminBtnLabel').textContent = 'Dashboard';
+      renderAdminKpis();
+      renderAdminOrders();
+      renderAdminProducts();
+      renderAdminReviews();
+      loadPolicyIntoEditor('privacy');
+      document.getElementById('supabaseUrlInput').value = state.supabaseConfig.url || '';
+      document.getElementById('supabaseAnonInput').value = state.supabaseConfig.anonKey || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitAdminToStore() {
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('storefrontView').classList.remove('hidden');
+      renderCatalog();
+      renderAdminTestimonials();
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      document.getElementById('adminBtnLabel').textContent = 'Admin';
+      exitAdminToStore();
+      showToast('Signed out of Admin Console.');
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`adminTab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.adminTab === tabName) {
+          btn.classList.remove('bg-white', 'text-charcoal', 'border', 'border-charcoal/10');
+          btn.classList.add('bg-charcoal', 'text-ivory');
+        } else {
+          btn.classList.add('bg-white', 'text-charcoal', 'border', 'border-charcoal/10');
+          btn.classList.remove('bg-charcoal', 'text-ivory');
+        }
+      });
+    }
+
+    function renderAdminKpis() {
+      const totalOrders = state.orders.length;
+      const newOrders = state.orders.filter(o => o.orderStatus === 'New' || o.orderStatus === 'Confirmed').length;
+      const outOfStockCount = state.products.filter(p => p.outOfStock || p.stock <= 0).length;
+      const pendingReviews = state.reviews.filter(r => r.status === 'Pending').length;
+
+      document.getElementById('adminKpiRow').innerHTML = `
+        <div class="bg-white p-5 rounded-2xl border border-charcoal/10">
+          <p class="text-xs text-charcoal-muted">Total Orders</p>
+          <p class="text-2xl font-bold text-charcoal mt-1">${totalOrders}</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-charcoal/10">
+          <p class="text-xs text-charcoal-muted">Active / To Fulfill</p>
+          <p class="text-2xl font-bold text-sage-dark mt-1">${newOrders}</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-charcoal/10">
+          <p class="text-xs text-charcoal-muted">Out of Stock Products</p>
+          <p class="text-2xl font-bold text-charcoal mt-1">${outOfStockCount}</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-charcoal/10">
+          <p class="text-xs text-charcoal-muted">Pending Reviews</p>
+          <p class="text-2xl font-bold text-charcoal mt-1">${pendingReviews}</p>
+        </div>
+      `;
+    }
+
+    // --- Admin Orders Management ---
+    function renderAdminOrders() {
+      const filterStatus = document.getElementById('adminOrderStatusFilter').value;
+      const orders = state.orders.filter(o => filterStatus === 'All' || o.orderStatus === filterStatus);
+      const container = document.getElementById('adminOrdersList');
+
+      if (orders.length === 0) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-charcoal/10 text-center text-sm text-charcoal-light">No orders match the selected filter.</div>`;
+        return;
+      }
+
+      const statuses = ['New', 'Confirmed', 'Dispatched', 'Delivered', 'Cancelled', 'Exchange', 'Refund'];
+
+      container.innerHTML = orders.map(order => `
+        <div class="bg-white p-6 rounded-2xl border border-charcoal/10 space-y-4 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-charcoal/10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono font-bold text-sm text-charcoal">${order.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-light text-sage-dark">${order.orderStatus}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${order.paymentStatus === 'Paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
+                  ${order.paymentMethod} • ${order.paymentStatus}
+                </span>
+              </div>
+              <p class="text-xs text-charcoal-muted mt-1">Placed on ${new Date(order.createdAt).toLocaleString('en-IN')}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="text-xs font-semibold text-charcoal">Order Status:</label>
+              <select
+                onchange="updateOrderStatus('${order.id}', this.value)"
+                class="px-3 py-1.5 rounded-xl border border-charcoal/15 bg-ivory text-xs font-semibold"
+              >
+                ${statuses.map(st => `<option value="${st}" ${order.orderStatus === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+
+              <button
+                type="button"
+                onclick="toggleOrderPaymentStatus('${order.id}')"
+                class="px-3 py-1.5 rounded-xl border border-charcoal/15 hover:bg-charcoal hover:text-ivory text-xs font-medium transition-colors"
+              >
+                Mark ${order.paymentStatus === 'Paid' ? 'Pending' : 'Paid'}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-xs">
+            <div class="md:col-span-5 space-y-1">
+              <p class="font-semibold text-charcoal text-sm">${order.customerName} &bull; ${order.mobile}</p>
+              <p class="text-charcoal-light">${order.address}, ${order.city}, ${order.state} — <strong>${order.pincode}</strong></p>
+              ${order.upiRef && order.upiRef !== 'N/A (COD)' ? `<p class="text-sage-dark"><strong>UPI Ref:</strong> ${order.upiRef}</p>` : ''}
+              ${order.notes ? `<p class="text-charcoal-muted italic">Note: "${order.notes}"</p>` : ''}
+            </div>
+
+            <div class="md:col-span-7 space-y-1.5 bg-ivory/70 p-3.5 rounded-xl">
+              ${order.items.map(i => `
+                <div class="flex justify-between">
+                  <span><strong>${i.name}</strong> (${i.size}, ${i.color}) &times; ${i.qty}</span>
+                  <span class="font-semibold">${formatINR(i.unitPrice * i.qty)}</span>
+                </div>
+              `).join('')}
+              <div class="flex justify-between font-bold text-charcoal pt-2 border-t border-charcoal/10">
+                <span>Order Total</span>
+                <span>${formatINR(order.total)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) {
+        order.orderStatus = newStatus;
+        persistState();
+        renderAdminKpis();
+        renderAdminOrders();
+        showToast(`Order ${orderId} updated to "${newStatus}".`);
+      }
+    }
+
+    function toggleOrderPaymentStatus(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) {
+        order.paymentStatus = order.paymentStatus === 'Paid' ? 'Pending' : 'Paid';
+        persistState();
+        renderAdminOrders();
+        showToast(`Payment status updated to ${order.paymentStatus}.`);
+      }
+    }
+
+    function exportOrdersToCSV() {
+      const headers = ['Order ID', 'Date', 'Customer Name', 'Mobile', 'Address', 'City', 'State', 'PIN Code', 'Products', 'Total (INR)', 'Payment Method', 'Payment Status', 'Order Status', 'Notes'];
+      const rows = state.orders.map(o => [
+        o.id,
+        new Date(o.createdAt).toLocaleDateString('en-IN'),
+        `"${o.customerName.replace(/"/g, '""')}"`,
+        o.mobile,
+        `"${o.address.replace(/"/g, '""')}"`,
+        o.city,
+        o.state,
+        o.pincode,
+        `"${o.items.map(i => `${i.name} (${i.size}/${i.color}) x${i.qty}`).join('; ')}"`,
+        o.total,
+        o.paymentMethod,
+        o.paymentStatus,
+        o.orderStatus,
+        `"${(o.notes || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `UNIQUE_PANDA_Orders_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Orders exported to CSV file.');
+    }
+
+    // --- Admin Products & Stock Management ---
+    function renderAdminProducts() {
+      const tbody = document.getElementById('adminProductsTableBody');
+      tbody.innerHTML = state.products.map(p => {
+        const pricing = calculateProductPricing(p);
+        const isOut = p.outOfStock || p.stock <= 0;
+        return `
+          <tr class="hover:bg-ivory/50">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover bg-ivory-dark shrink-0" />
+                <div>
+                  <p class="font-semibold text-charcoal">${p.name}</p>
+                  <p class="text-[11px] text-charcoal-muted">${p.sizes.join(', ')}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <span class="font-medium text-charcoal block">${p.category}</span>
+              <span class="text-charcoal-muted">${p.shopSource}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <span class="font-bold text-charcoal">${formatINR(pricing.finalPrice)}</span>
+              ${pricing.hasDiscount ? `<span class="text-charcoal-muted line-through ml-1">${formatINR(pricing.original)}</span><span class="block text-[11px] text-sage-dark font-semibold">${pricing.badgeText}</span>` : ''}
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <div class="flex items-center gap-2">
+                <input
+                  type="number"
+                  min="0"
+                  value="${p.stock}"
+                  onchange="quickUpdateStock('${p.id}', this.value)"
+                  aria-label="Stock count for ${p.name}"
+                  class="w-16 px-2 py-1 rounded-lg border border-charcoal/15 bg-ivory text-center font-semibold"
+                />
+                <button
+                  type="button"
+                  onclick="toggleProductOutOfStock('${p.id}')"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                    isOut ? 'bg-red-100 text-red-700' : 'bg-sage-light text-sage-dark'
+                  }"
+                >
+                  ${isOut ? 'Out of Stock' : 'In Stock'}
+                </button>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right space-x-2 text-xs">
+              <button type="button" onclick="openProductEditorModal('${p.id}')" class="px-3 py-1.5 rounded-full border border-charcoal/15 hover:bg-charcoal hover:text-ivory font-medium">
+                Edit
+              </button>
+              <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-600 hover:text-white font-medium">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickUpdateStock(productId, newStock) {
+      const prod = state.products.find(p => p.id === productId);
+      if (prod) {
+        prod.stock = Math.max(0, Number(newStock));
+        if (prod.stock > 0) prod.outOfStock = false;
+        persistState();
+        renderAdminProducts();
+        renderAdminKpis();
+        showToast(`Stock updated for ${prod.name}.`);
+      }
+    }
+
+    function toggleProductOutOfStock(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (prod) {
+        prod.outOfStock = !prod.outOfStock;
+        persistState();
+        renderAdminProducts();
+        renderAdminKpis();
+        showToast(`${prod.name} marked as ${prod.outOfStock ? 'Out of Stock' : 'In Stock'}.`);
+      }
+    }
+
+    function openProductEditorModal(productId = null) {
+      const form = document.getElementById('productEditorForm');
+      form.reset();
+
+      if (productId) {
+        const p = state.products.find(item => item.id === productId);
+        if (!p) return;
+        document.getElementById('productEditorTitle').textContent = 'Edit Product';
+        document.getElementById('editProdId').value = p.id;
+        document.getElementById('editProdName').value = p.name;
+        document.getElementById('editProdCategory').value = p.category;
+        document.getElementById('editProdSource').value = p.shopSource;
+        document.getElementById('editProdPrice').value = p.price;
+        document.getElementById('editProdStock').value = p.stock;
+        document.getElementById('editProdDiscountType').value = p.discountType;
+        document.getElementById('editProdDiscountValue').value = p.discountValue;
+        document.getElementById('editProdSizes').value = p.sizes.join(', ');
+        document.getElementById('editProdColors').value = p.colors.join(', ');
+        document.getElementById('editProdImage').value = p.image;
+        document.getElementById('editProdDesc').value = p.description;
+        document.getElementById('editProdOutOfStock').checked = p.outOfStock;
+        document.getElementById('editProdFeatured').checked = p.featured;
+      } else {
+        document.getElementById('productEditorTitle').textContent = 'Add New Product';
+        document.getElementById('editProdId').value = '';
+        document.getElementById('editProdSizes').value = 'Standard';
+        document.getElementById('editProdColors').value = 'Warm Ivory, Sage Green';
+      }
+
+      document.getElementById('productEditorModal').classList.remove('hidden');
+    }
+
+    function saveProductFromAdmin(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('editProdId').value;
+      const productObj = {
+        id: existingId || 'up-' + Date.now(),
+        name: document.getElementById('editProdName').value.trim(),
+        category: document.getElementById('editProdCategory').value,
+        shopSource: document.getElementById('editProdSource').value,
+        price: Number(document.getElementById('editProdPrice').value),
+        stock: Number(document.getElementById('editProdStock').value),
+        discountType: document.getElementById('editProdDiscountType').value,
+        discountValue: Number(document.getElementById('editProdDiscountValue').value || 0),
+        sizes: document.getElementById('editProdSizes').value.split(',').map(s => s.trim()).filter(Boolean),
+        colors: document.getElementById('editProdColors').value.split(',').map(c => c.trim()).filter(Boolean),
+        image: document.getElementById('editProdImage').value.trim(),
+        description: document.getElementById('editProdDesc').value.trim(),
+        outOfStock: document.getElementById('editProdOutOfStock').checked,
+        featured: document.getElementById('editProdFeatured').checked
+      };
+
+      if (existingId) {
+        const idx = state.products.findIndex(p => p.id === existingId);
+        if (idx !== -1) state.products[idx] = productObj;
+      } else {
+        state.products.unshift(productObj);
+      }
+
+      persistState();
+      closeModal('productEditorModal');
+      renderAdminProducts();
+      renderAdminKpis();
+      updateHeroSpotlight();
+      showToast(`Product "${productObj.name}" saved.`);
+    }
+
+    function deleteProduct(productId) {
+      state.products = state.products.filter(p => p.id !== productId);
+      persistState();
+      renderAdminProducts();
+      renderAdminKpis();
+      showToast('Product removed from catalog.');
+    }
+
+    // --- Admin Reviews & Curator Notes ---
+    function renderAdminReviews() {
+      const container = document.getElementById('adminReviewsList');
+      if (state.reviews.length === 0) {
+        container.innerHTML = `<p class="text-xs text-charcoal-light">No customer reviews submitted yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.reviews.map(rev => {
+        const prod = state.products.find(p => p.id === rev.productId);
+        return `
+          <div class="p-4 rounded-2xl bg-ivory border border-charcoal/10 space-y-3 text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-charcoal text-sm">${rev.customerName}</span>
+                <span class="text-amber-600 font-bold ml-2">${'★'.repeat(rev.rating)}</span>
+                <span class="text-charcoal-muted block">Product: ${prod ? prod.name : rev.productId} &bull; ${rev.date}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full font-semibold ${
+                  rev.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' :
+                  rev.status === 'Hidden' ? 'bg-gray-200 text-gray-700' : 'bg-amber-100 text-amber-800'
+                }">${rev.status}</span>
+                <button type="button" onclick="moderateReview('${rev.id}', 'Approved')" class="px-2.5 py-1 rounded-lg bg-sage-dark text-ivory font-medium">Approve</button>
+                <button type="button" onclick="moderateReview('${rev.id}', 'Hidden')" class="px-2.5 py-1 rounded-lg bg-white border border-charcoal/15 font-medium">Hide</button>
+                <button type="button" onclick="deleteReview('${rev.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-medium">Reject</button>
+              </div>
+            </div>
+            <p class="text-charcoal-light leading-relaxed">"${rev.comment}"</p>
+            <div class="flex gap-2">
+              <input
+                type="text"
+                id="replyInput-${rev.id}"
+                value="${rev.adminReply || ''}"
+                placeholder="Write an official store reply..."
+                class="flex-1 px-3 py-1.5 rounded-xl border border-charcoal/15 bg-white outline-none"
+              />
+              <button type="button" onclick="saveReviewReply('${rev.id}')" class="px-3.5 py-1.5 rounded-xl bg-charcoal text-ivory font-semibold">
+                Save Reply
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function moderateReview(revId, status) {
+      const rev = state.reviews.find(r => r.id === revId);
+      if (rev) {
+        rev.status = status;
+        persistState();
+        renderAdminReviews();
+        renderAdminKpis();
+        showToast(`Review status set to ${status}.`);
+      }
+    }
+
+    function deleteReview(revId) {
+      state.reviews = state.reviews.filter(r => r.id !== revId);
+      persistState();
+      renderAdminReviews();
+      renderAdminKpis();
+      showToast('Review rejected and removed.');
+    }
+
+    function saveReviewReply(revId) {
+      const rev = state.reviews.find(r => r.id === revId);
+      const input = document.getElementById(`replyInput-${revId}`);
+      if (rev && input) {
+        rev.adminReply = input.value.trim();
+        persistState();
+        renderAdminReviews();
+        showToast('Official store reply saved.');
+      }
+    }
+
+    function submitAdminTestimonial(e) {
+      e.preventDefault();
+      const author = document.getElementById('adminTestimonialAuthor').value.trim();
+      const quote = document.getElementById('adminTestimonialQuote').value.trim();
+      state.testimonials.unshift({ id: 'cur-' + Date.now(), author, quote });
+      persistState();
+      e.target.reset();
+      showToast('Curator note published to homepage.');
+    }
+
+    // --- Admin Policies Editor ---
+    function loadPolicyIntoEditor(slug) {
+      const pol = state.policies[slug];
+      if (!pol) return;
+      document.getElementById('policyTitleInput').value = pol.title;
+      document.getElementById('policyContentInput').value = pol.content;
+    }
+
+    function saveEditedPolicy() {
+      const slug = document.getElementById('policyEditorSelector').value;
+      state.policies[slug] = {
+        title: document.getElementById('policyTitleInput').value.trim(),
+        content: document.getElementById('policyContentInput').value.trim()
+      };
+      persistState();
+      showToast(`"${state.policies[slug].title}" updated.`);
+    }
+
+    // --- Supabase Configuration ---
+    function saveSupabaseConfig() {
+      const url = document.getElementById('supabaseUrlInput').value.trim();
+      const anonKey = document.getElementById('supabaseAnonInput').value.trim();
+      state.supabaseConfig = { url, anonKey };
+      localStorage.setItem(STORAGE_KEYS.SUPABASE_CFG, JSON.stringify(state.supabaseConfig));
+      initSupabaseIfConfigured();
+      showToast('Supabase configuration saved.');
+    }
+
+    function disconnectSupabase() {
+      state.supabaseConfig = { url: '', anonKey: '' };
+      localStorage.removeItem(STORAGE_KEYS.SUPABASE_CFG);
+      supabaseClient = null;
+      document.getElementById('supabaseUrlInput').value = '';
+      document.getElementById('supabaseAnonInput').value = '';
+      document.getElementById('dbConnectionBadge').textContent = 'Storage: Browser Local Mode';
+      showToast('Switched to Browser Local Storage mode.');
+    }
+
+    function copySqlSchema() {
+      const text = document.getElementById('supabaseSqlCode').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Supabase SQL & RLS schema copied to clipboard.');
+    }
+
+    // =========================================================================
+    // 10. UI NAVIGATION & TOAST UTILITIES
+    // =========================================================================
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function scrollToSection(id) {
+      if (!document.getElementById('adminDashboardView').classList.contains('hidden')) {
+        exitAdminToStore();
+      }
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function navigateHome(e) {
+      e.preventDefault();
+      exitAdminToStore();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter pointer-events-auto bg-charcoal text-ivory px-4 py-3 rounded-2xl shadow-zen-lg border border-ivory/15 text-xs font-medium flex items-center gap-2.5';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-blush shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      updateHeroSpotlight();
+      renderCategories();
+      renderCatalog();
+      renderAdminTestimonials();
+      updateCartUI();
+      initSupabaseIfConfigured();
+    });
+  </script>
+</body>
+</html>
