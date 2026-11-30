@@ -383,10 +383,8 @@
               muted
               loop
               playsinline
-              poster="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80"
             >
-              <!-- Reliable open-source artisanal tea/ceramic lifestyle video -->
-              <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-tea-into-a-cup-42879-large.mp4" type="video/mp4" />
+              <source src="./https://github.com/ommisra18857-droid/unique-panda/blob/main/Woman_modeling_unstitched_half_s%E2%80%A6_c8dcc922.mp4" type="video/mp4" />
             </video>
 
             <!-- Subtle Gradient Overlay for Readability -->
@@ -1765,20 +1763,78 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
     // =========================================================================
     // 4. STOREFRONT RENDERING (HERO, CATEGORIES, CATALOG, TESTIMONIALS)
     // =========================================================================
+    function getFeaturedSpotlightProduct() {
+      return state.products.find(p => Boolean(p.featured)) || state.products[0] || null;
+    }
+
+    function getProductMediaList(product) {
+      if (!product || !product.image) return [];
+      return String(product.image)
+        .split(',')
+        .map(item => item.trim())
+        .filter(Boolean);
+    }
+
+    function isVideoUrl(url) {
+      return /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(url || '').trim());
+    }
+
+    function getProductImages(product) {
+      return getProductMediaList(product).filter(url => !isVideoUrl(url));
+    }
+
+    function getProductVideo(product) {
+      return getProductMediaList(product).find(url => isVideoUrl(url)) || '';
+    }
+
     function updateHeroSpotlight() {
-      const heroProduct = state.products[0];
+      const heroProduct = getFeaturedSpotlightProduct();
       if (!heroProduct) return;
+
       const pricing = calculateProductPricing(heroProduct);
-      document.getElementById('heroVideoProductTitle').textContent = heroProduct.name;
-      document.getElementById('heroVideoProductPrice').textContent = formatINR(pricing.finalPrice);
+      const titleEl = document.getElementById('heroVideoProductTitle');
+      const priceEl = document.getElementById('heroVideoProductPrice');
+      const videoEl = document.getElementById('heroProductVideo');
+
+      if (titleEl) titleEl.textContent = heroProduct.name;
+      if (priceEl) priceEl.textContent = formatINR(pricing.finalPrice);
+
+      const videoUrl = getProductVideo(heroProduct);
+      const photos = getProductImages(heroProduct);
+      const fallbackPhoto = photos[0] || '';
+
+      if (videoEl) {
+        videoEl.muted = true;
+        videoEl.defaultMuted = true;
+        videoEl.loop = true;
+        videoEl.playsInline = true;
+
+        if (videoUrl) {
+          videoEl.removeAttribute('poster');
+          if (videoEl.getAttribute('src') !== videoUrl) {
+            videoEl.src = videoUrl;
+            videoEl.load();
+          }
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.load();
+          if (fallbackPhoto) {
+            videoEl.poster = fallbackPhoto;
+          } else {
+            videoEl.removeAttribute('poster');
+          }
+        }
+      }
     }
 
     function openHeroProduct() {
-      const heroProduct = state.products[0];
+      const heroProduct = getFeaturedSpotlightProduct();
       if (heroProduct) {
         openProductDetail(heroProduct.id);
       }
-    }
+    }    }
 
     function renderCategories() {
       const container = document.getElementById('categoryGrid');
