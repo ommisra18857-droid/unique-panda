@@ -1648,10 +1648,12 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         sort: 'featured'
       },
       supabaseConfig: {
-  url: 'https://dnwmaklpfxktlmpcatna.supabase.co',
-  anonKey: 'sb_publishable_2MmSiEOSx_ogQBYy9Fa3zg_gd2LbCXL'
-}
-    let supabaseClient = null;
+      url: 'https://dnwmaklpfxktlmpcatna.supabase.co',
+      anonKey: 'sb_publishable_2MmSiEOSx_ogQBYy9Fa3zg_gd2LbCXL'
+    }
+  };
+
+  let supabaseClient = null;
 
     function persistState() {
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
