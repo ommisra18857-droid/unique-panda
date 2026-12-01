@@ -2710,25 +2710,33 @@ let codMeta = null;
       renderCatalog();
 
       // Optional Supabase insert
+      // Optional Supabase insert
       if (supabaseClient) {
         try {
-          await supabaseClient.from('orders').insert([{
-            id: newOrder.id,
-            customer_name: newOrder.customerName,
-            mobile: newOrder.mobile,
-            address: newOrder.address,
-            city: newOrder.city,
-            state: newOrder.state,
-            pincode: newOrder.pincode,
-            items: newOrder.items,
-            subtotal: newOrder.subtotal,
-            total: newOrder.total,
-            payment_method: newOrder.paymentMethod,
-            payment_status: newOrder.paymentStatus,
-            upi_ref: newOrder.upiRef,
-            order_status: newOrder.orderStatus,
-            notes: newOrder.notes
-          }]);
+          const { error: insertErr } = await supabaseClient
+            .from('orders')
+            .insert([{
+              id: newOrder.id,
+              customer_name: newOrder.customerName,
+              mobile: newOrder.mobile,
+              address: newOrder.address,
+              city: newOrder.city,
+              state: newOrder.state,
+              pincode: newOrder.pincode,
+              items: newOrder.items,
+              subtotal: newOrder.subtotal,
+              shipping: newOrder.shipping || 0,
+              total: newOrder.total,
+              payment_method: newOrder.paymentMethod,
+              payment_status: newOrder.paymentStatus,
+              upi_ref: newOrder.upiRef,
+              order_status: newOrder.orderStatus,
+              notes: newOrder.notes
+            }]);
+
+          if (insertErr) {
+            console.error('Supabase order insert failed:', insertErr);
+          }
         } catch (err) {
           console.warn('Supabase order sync note:', err);
         }
