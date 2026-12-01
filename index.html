@@ -1172,7 +1172,40 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
               </div>
             </div>
           </div>
+<!-- Free & Reliable COD Verification Box -->
+            <div id="codVerifyBox" class="hidden mt-4 p-5 rounded-2xl bg-ivory border border-charcoal/15 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sage-dark">COD Number Verification</p>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark font-medium">Zero Cost</span>
+              </div>
 
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">
+                  Delivery Mobile Number (10-digit Indian Mobile)
+                </label>
+                <input
+                  type="tel"
+                  id="chkCodPhone"
+                  maxlength="10"
+                  inputmode="numeric"
+                  placeholder="Enter 10-digit mobile number"
+                  oninput="syncDeliveryPhoneFromCod(this.value)"
+                  class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-white text-xs outline-none focus:border-sage"
+                />
+                <p id="codPhoneError" class="hidden text-[11px] text-red-600 mt-1"></p>
+              </div>
+
+              <label class="flex items-start gap-2.5 text-xs text-charcoal cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  id="chkCodConfirm"
+                  class="mt-0.5 accent-charcoal"
+                />
+                <span>
+                  I confirm this mobile number is active and reachable, and I will accept the Cash on Delivery parcel at my doorstep.
+                </span>
+              </label>
+            </div>
           <div class="flex items-center justify-end gap-3 pt-2">
             <button type="button" onclick="closeModal('checkoutModal')" class="px-5 py-3 rounded-full border border-charcoal/15 text-xs font-semibold">
               Cancel
@@ -2493,10 +2526,93 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
       document.getElementById('checkoutModal').classList.remove('hidden');
     }
 
+    function syncDeliveryPhoneFromCod(codVal) {
+      const clean = String(codVal || '').replace(/\D/g, '').slice(0, 10);
+      const codInput = document.getElementById('chkCodPhone');
+      if (codInput && codInput.value !== clean) {
+        codInput.value = clean;
+      }
+
+      const deliveryPhone =
+        document.getElementById('chkPhone') ||
+        document.getElementById('customerPhone') ||
+        document.querySelector('#checkoutModal input[type="tel"]:not(#chkCodPhone)');
+
+      if (deliveryPhone) {
+        deliveryPhone.value = clean;
+      }
+    }
+
+    function validateCodNumberAndConfirm() {
+      const codInput = document.getElementById('chkCodPhone');
+      const confirmBox = document.getElementById('chkCodConfirm');
+      const errEl = document.getElementById('codPhoneError');
+
+      const deliveryPhone =
+        document.getElementById('chkPhone') ||
+        document.getElementById('customerPhone') ||
+        document.querySelector('#checkoutModal input[type="tel"]:not(#chkCodPhone)');
+
+      const rawPhone = (codInput?.value || deliveryPhone?.value || '').replace(/\D/g, '');
+      const isValidIndianMobile = /^[6-9]\d{9}$/.test(rawPhone);
+      const isFakePattern = /^(\d)\1{9}$/.test(rawPhone) || rawPhone === '1234567890' || rawPhone === '9876543210';
+
+      if (!isValidIndianMobile || isFakePattern) {
+        if (errEl) {
+          errEl.textContent = 'Please enter a valid 10-digit Indian mobile number (starting with 6–9).';
+          errEl.classList.remove('hidden');
+        }
+        if (codInput) codInput.focus();
+        return { ok: false, phone: rawPhone };
+      }
+
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+
+      if (deliveryPhone) {
+        deliveryPhone.value = rawPhone;
+      }
+
+      if (!confirmBox || !confirmBox.checked) {
+        alert('Please tick the COD confirmation checkbox to confirm your active mobile number and doorstep acceptance.');
+        if (confirmBox) confirmBox.focus();
+        return { ok: false, phone: rawPhone };
+      }
+
+      return { ok: true, phone: rawPhone };
+    }
+
     function toggleUpiPanel(showUpi) {
-      const box = document.getElementById('upiPaymentBox');
-      if (showUpi) box.classList.remove('hidden');
-      else box.classList.add('hidden');
+      const upiBox = document.getElementById('upiPaymentBox');
+      const codBox = document.getElementById('codVerifyBox');
+      const errEl = document.getElementById('codPhoneError');
+
+      if (upiBox) {
+        if (showUpi) upiBox.classList.remove('hidden');
+        else upiBox.classList.add('hidden');
+      }
+
+      if (codBox) {
+        if (!showUpi) {
+          codBox.classList.remove('hidden');
+          const deliveryPhone =
+            document.getElementById('chkPhone') ||
+            document.getElementById('customerPhone') ||
+            document.querySelector('#checkoutModal input[type="tel"]:not(#chkCodPhone)');
+          const codInput = document.getElementById('chkCodPhone');
+          if (deliveryPhone && codInput && !codInput.value) {
+            codInput.value = String(deliveryPhone.value || '').replace(/\D/g, '').slice(0, 10);
+          }
+        } else {
+          codBox.classList.add('hidden');
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+        }
+      }
     }
 
     async function submitOrder(e) {
@@ -2506,12 +2622,21 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
 
       const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
       const upiRef = document.getElementById('chkUpiRef').value.trim();
-
+let codMeta = null;
+    if (paymentMethod === 'Cash on Delivery') {
+      const codCheck = validateCodNumberAndConfirm();
+      if (!codCheck.ok) return;
+      codMeta = {
+        verifiedPhone: codCheck.phone,
+        codRefCode: String(Math.floor(1000 + Math.random() * 9000))
+      };
+    
+    }
       const orderId = 'UP-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
       const newOrder = {
         id: orderId,
         customerName: document.getElementById('chkName').value.trim(),
-        mobile: document.getElementById('chkMobile').value.trim(),
+        mobile: codMeta ? codMeta.verifiedPhone : document.getElementById('chkMobile').value.trim(),
         address: document.getElementById('chkAddress').value.trim(),
         city: document.getElementById('chkCity').value.trim(),
         state: document.getElementById('chkState').value.trim(),
@@ -2601,8 +2726,21 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
           </div>
         </div>
       `;
+    if (newOrder.paymentMethod === 'Cash on Delivery') {
+      const waBusinessNumber = '918770544965'; // Replace with 91 + your 10-digit WhatsApp number
+      const codCode = codMeta?.codRefCode || 'COD';
+      const waText = encodeURIComponent(
+        `Hello UNIQUE PANDA, I placed COD Order ${newOrder.id} (Ref: ${codCode}) for ${formatINR(newOrder.total)}. Verified Mobile: ${newOrder.mobile}. Please confirm my order.`
+      );
+      const waUrl = `https://wa.me/${waBusinessNumber}?text=${waText}`;
+      const openWa = confirm(
+        `COD Order ${newOrder.id} placed! Verified Mobile: ${newOrder.mobile} (Ref: ${codCode}).\n\nClick OK to open WhatsApp and send 1-tap COD confirmation now.`
+      );
+      if (openWa) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
     }
-
+    }
     function resetCheckoutAndClose() {
       closeModal('checkoutModal');
       // Reload clean checkout form for future orders
