@@ -2081,12 +2081,33 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
     // =========================================================================
     let activeDetailSelections = { size: '', color: '', qty: 1 };
 
+   function switchDetailPhoto(imgUrl, btnEl) {
+      const mainImg = document.getElementById('detailMainImage');
+      if (mainImg && imgUrl) {
+        mainImg.src = imgUrl;
+      }
+
+      document.querySelectorAll('.detail-thumb-btn').forEach(btn => {
+        btn.classList.remove('border-charcoal', 'ring-2', 'ring-charcoal/20');
+        btn.classList.add('border-charcoal/15', 'opacity-75');
+      });
+
+      if (btnEl) {
+        btnEl.classList.remove('border-charcoal/15', 'opacity-75');
+        btnEl.classList.add('border-charcoal', 'ring-2', 'ring-charcoal/20');
+      }
+    }
+
     function openProductDetail(productId) {
       const product = state.products.find(p => p.id === productId);
       if (!product) return;
 
       const pricing = calculateProductPricing(product);
       const isOut = product.outOfStock || product.stock <= 0;
+      const photos = getProductImages(product);
+      const fallbackPhoto = 'https://placehold.co/600x600/F2EDE4/232625?text=UNIQUE+PANDA';
+      const mainPhoto = photos[0] || fallbackPhoto;
+
       activeDetailSelections = {
         size: product.sizes[0] || 'Standard',
         color: product.colors[0] || 'Natural',
@@ -2103,16 +2124,38 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
       const container = document.getElementById('productDetailContent');
       container.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <!-- Product Photo -->
-          <div class="md:col-span-6">
+          <!-- Product Photo & Thumbnails -->
+          <div class="md:col-span-6 space-y-3">
             <div class="rounded-3xl overflow-hidden bg-ivory-dark border border-charcoal/10 aspect-square">
               <img
-                src="${product.image}"
+                id="detailMainImage"
+                src="${mainPhoto}"
                 alt="${product.name}"
-                onerror="this.src='https://placehold.co/600x600/F2EDE4/232625?text=UNIQUE+PANDA'"
+                onerror="this.src='${fallbackPhoto}'"
                 class="w-full h-full object-cover"
               />
             </div>
+
+            ${photos.length > 1 ? `
+              <div class="flex items-center gap-2.5 overflow-x-auto pb-1">
+                ${photos.map((photoUrl, idx) => `
+                  <button
+                    type="button"
+                    onclick="switchDetailPhoto('${photoUrl.replace(/'/g, "\\'")}', this)"
+                    class="detail-thumb-btn w-16 h-16 rounded-2xl overflow-hidden border-2 shrink-0 transition-all ${
+                      idx === 0 ? 'border-charcoal ring-2 ring-charcoal/20' : 'border-charcoal/15 opacity-75 hover:opacity-100'
+                    }"
+                  >
+                    <img
+                      src="${photoUrl}"
+                      alt="${product.name} photo ${idx + 1}"
+                      onerror="this.src='${fallbackPhoto}'"
+                      class="w-full h-full object-cover"
+                    />
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
 
           <!-- Product Info & Variant Selector -->
