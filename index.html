@@ -1760,6 +1760,40 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
             persistState();
             renderCatalog();
           }
+          // Fetch live orders from Supabase so orders from any device appear in Admin
+          const { data: remoteOrders, error: ordErr } = await supabaseClient
+            .from('orders')
+            .select('*');
+
+          if (!ordErr && Array.isArray(remoteOrders)) {
+            const mappedRemoteOrders = remoteOrders.map(o => ({
+              id: o.id,
+              customerName: o.customer_name || '',
+              mobile: o.mobile || '',
+              address: o.address || '',
+              city: o.city || '',
+              state: o.state || '',
+              pincode: o.pincode || '',
+              items: Array.isArray(o.items) ? o.items : [],
+              subtotal: Number(o.subtotal || 0),
+              shipping: Number(o.shipping || 0),
+              total: Number(o.total || 0),
+              paymentMethod: o.payment_method || '',
+              paymentStatus: o.payment_status || 'Pending',
+              upiRef: o.upi_ref || '',
+              orderStatus: o.order_status || 'New',
+              notes: o.notes || '',
+              createdAt: o.created_at || o.createdAt || new Date().toISOString()
+            }));
+
+            const remoteIds = new Set(mappedRemoteOrders.map(x => String(x.id)));
+            const localOnlyOrders = (state.orders || []).filter(x => !remoteIds.has(String(x.id)));
+            state.orders = [...mappedRemoteOrders, ...localOnlyOrders];
+            persistState();
+            if (typeof renderAdmin === 'function') renderAdmin();
+          } else if (ordErr) {
+            console.warn('Supabase orders fetch note:', ordErr.message || ordErr);
+          }
         } catch (err) {
           console.warn('Supabase sync fallback to local storage:', err);
         }
