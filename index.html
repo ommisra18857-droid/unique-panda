@@ -2709,10 +2709,10 @@ let codMeta = null;
       updateCartUI();
       renderCatalog();
 
-      // Optional Supabase insert
-      // Optional Supabase insert
+     // Optional Supabase insert
       if (supabaseClient) {
         try {
+          const initialStatus = newOrder.orderStatus || newOrder.status || 'New';
           const { error: insertErr } = await supabaseClient
             .from('orders')
             .insert([{
@@ -2722,16 +2722,15 @@ let codMeta = null;
               address: newOrder.address,
               city: newOrder.city,
               state: newOrder.state,
-              pincode: newOrder.pincode,
-              items: newOrder.items,
-              subtotal: newOrder.subtotal,
-              shipping: newOrder.shipping || 0,
+              pin: newOrder.pincode || newOrder.pin || '',
+              notes: newOrder.notes || '',
+              items: newOrder.items || [],
               total: newOrder.total,
               payment_method: newOrder.paymentMethod,
-              payment_status: newOrder.paymentStatus,
-              upi_ref: newOrder.upiRef,
-              order_status: newOrder.orderStatus,
-              notes: newOrder.notes
+              payment_status: newOrder.paymentStatus || 'Pending',
+              upi_ref: newOrder.upiRef || '',
+              status: initialStatus,
+              order_status: initialStatus
             }]);
 
           if (insertErr) {
