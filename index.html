@@ -2653,51 +2653,7 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
       }
     }
 
-    async function submitOrder(e) {
-      e.preventDefault();
-      const totals = computeCartTotals();
-      if (totals.enrichedItems.length === 0) return;
-
-      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-      const upiRef = document.getElementById('chkUpiRef').value.trim();
-let codMeta = null;
-    if (paymentMethod === 'Cash on Delivery') {
-      const codCheck = validateCodNumberAndConfirm();
-      if (!codCheck.ok) return;
-      codMeta = {
-        verifiedPhone: codCheck.phone,
-        codRefCode: String(Math.floor(1000 + Math.random() * 9000))
-      };
-    
-    }
-      const orderId = 'UP-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
-      const newOrder = {
-        id: orderId,
-        customerName: document.getElementById('chkName').value.trim(),
-        mobile: codMeta ? codMeta.verifiedPhone : document.getElementById('chkMobile').value.trim(),
-        address: document.getElementById('chkAddress').value.trim(),
-        city: document.getElementById('chkCity').value.trim(),
-        state: document.getElementById('chkState').value.trim(),
-        pincode: document.getElementById('chkPincode').value.trim(),
-        items: totals.enrichedItems.map(i => ({
-          productId: i.productId,
-          name: i.product.name,
-          size: i.size,
-          color: i.color,
-          qty: i.qty,
-          unitPrice: i.unitPrice
-        })),
-        subtotal: totals.discountedSubtotal,
-        shipping: totals.shipping,
-        total: totals.finalTotal,
-        paymentMethod,
-        paymentStatus: paymentMethod === 'UPI Online Payment' && upiRef ? 'Paid' : 'Pending',
-        upiRef: paymentMethod === 'UPI Online Payment' ? (upiRef || 'Awaiting Verification') : 'N/A (COD)',
-        orderStatus: 'New',
-        notes: document.getElementById('chkNotes').value.trim(),
-        createdAt: new Date().toISOString()
-      };
-
+async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       // Deduct manual stock for ordered products
       newOrder.items.forEach(orderedItem => {
         const prod = state.products.find(p => p.id === orderedItem.productId);
@@ -2713,7 +2669,6 @@ let codMeta = null;
       updateCartUI();
       renderCatalog();
 
-     // Optional Supabase insert
       if (supabaseClient) {
         try {
           const initialStatus = newOrder.orderStatus || newOrder.status || 'New';
@@ -2745,7 +2700,6 @@ let codMeta = null;
         }
       }
 
-      // Show instant Order Confirmation Receipt inside Checkout Modal
       document.getElementById('checkoutBody').innerHTML = `
         <div class="text-center py-6 space-y-4">
           <div class="w-16 h-16 rounded-full bg-sage-light text-sage-dark mx-auto flex items-center justify-center text-3xl">
@@ -2759,6 +2713,7 @@ let codMeta = null;
           <div class="bg-white p-5 rounded-2xl border border-charcoal/10 text-left max-w-md mx-auto text-xs space-y-2">
             <div class="flex justify-between"><span class="text-charcoal-muted">Order ID:</span><strong class="font-mono">${newOrder.id}</strong></div>
             <div class="flex justify-between"><span class="text-charcoal-muted">Payment Method:</span><strong>${newOrder.paymentMethod}</strong></div>
+            <div class="flex justify-between"><span class="text-charcoal-muted">Payment Status:</span><strong>${newOrder.paymentStatus}</strong></div>
             <div class="flex justify-between"><span class="text-charcoal-muted">Total Payable:</span><strong>${formatINR(newOrder.total)}</strong></div>
             <div class="pt-2 border-t border-charcoal/10 text-charcoal-light">
               <strong>Delivery Address:</strong> ${newOrder.address}, ${newOrder.city}, ${newOrder.state} - ${newOrder.pincode}
@@ -2771,20 +2726,88 @@ let codMeta = null;
           </div>
         </div>
       `;
-    if (newOrder.paymentMethod === 'Cash on Delivery') {
-      const waBusinessNumber = '918770544965'; // Replace with 91 + your 10-digit WhatsApp number
-      const codCode = codMeta?.codRefCode || 'COD';
-      const waText = encodeURIComponent(
-        `Hello UNIQUE PANDA, I placed COD Order ${newOrder.id} (Ref: ${codCode}) for ${formatINR(newOrder.total)}. Verified Mobile: ${newOrder.mobile}. Please confirm my order.`
-      );
-      const waUrl = `https://wa.me/${waBusinessNumber}?text=${waText}`;
-      const openWa = confirm(
-        `COD Order ${newOrder.id} placed! Verified Mobile: ${newOrder.mobile} (Ref: ${codCode}).\n\nClick OK to open WhatsApp and send 1-tap COD confirmation now.`
-      );
-      if (openWa) {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      if (newOrder.paymentMethod === 'Cash on Delivery') {
+        const waBusinessNumber = '918770544965';
+        const codCode = codMeta?.codRefCode || 'COD';
+        const waText = encodeURIComponent(
+          `Hello UNIQUE PANDA, I placed COD Order ${newOrder.id} (Ref: ${codCode}) for ${formatINR(newOrder.total)}. Verified Mobile: ${newOrder.mobile}. Please confirm my order.`
+        );
+        const waUrl = `https://wa.me/${waBusinessNumber}?text=${waText}`;
+        const openWa = confirm(
+          `COD Order ${newOrder.id} placed! Verified Mobile: ${newOrder.mobile} (Ref: ${codCode}).\n\nClick OK to open WhatsApp and send 1-tap COD confirmation now.`
+        );
+        if (openWa) {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
       }
     }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const totals = computeCartTotals();
+      if (totals.enrichedItems.length === 0) return;
+
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const formUpiRef = document.getElementById('chkUpiRef').value.trim();
+
+      let codMeta = null;
+      if (paymentMethod === 'Cash on Delivery') {
+        const codCheck = validateCodNumberAndConfirm();
+        if (!codCheck.ok) return;
+        codMeta = {
+          verifiedPhone: codCheck.phone,
+          codRefCode: String(Math.floor(1000 + Math.random() * 9000))
+        };
+      }
+
+      const orderId = 'UP-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const baseOrder = {
+        id: orderId,
+        customerName: document.getElementById('chkName').value.trim(),
+        mobile: codMeta ? codMeta.verifiedPhone : document.getElementById('chkMobile').value.trim(),
+        address: document.getElementById('chkAddress').value.trim(),
+        city: document.getElementById('chkCity').value.trim(),
+        state: document.getElementById('chkState').value.trim(),
+        pincode: document.getElementById('chkPincode').value.trim(),
+        items: totals.enrichedItems.map(i => ({
+          productId: i.productId,
+          name: i.product.name,
+          size: i.size,
+          color: i.color,
+          qty: i.qty,
+          unitPrice: i.unitPrice
+        })),
+        subtotal: totals.discountedSubtotal,
+        shipping: totals.shipping,
+        total: totals.finalTotal,
+        paymentMethod,
+        paymentStatus: 'Pending',
+        upiRef: paymentMethod === 'UPI Online Payment' ? (formUpiRef || 'Awaiting Verification') : 'N/A (COD)',
+        orderStatus: 'New',
+        notes: document.getElementById('chkNotes').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      if (paymentMethod === 'UPI Online Payment') {
+        openUpiQrPopup(
+          totals.finalTotal,
+          orderId,
+          async (modalUtr) => {
+            const finalUtr = modalUtr || formUpiRef;
+            const upiOrder = {
+              ...baseOrder,
+              upiRef: finalUtr || 'Awaiting Verification',
+              paymentStatus: finalUtr ? 'Paid' : 'Pending'
+            };
+            await finalizeAndPersistOrder(upiOrder);
+          },
+          formUpiRef
+        );
+        return;
+      }
+
+      await finalizeAndPersistOrder(baseOrder, codMeta);
     }
     function resetCheckoutAndClose() {
       closeModal('checkoutModal');
@@ -3406,7 +3429,7 @@ let codMeta = null;
       <img id="upi-qr-image" src="" alt="UPI Payment QR Code" style="width:220px; height:220px; display:block;" />
     </div>
 
-    <p style="font-size:13px; margin:14px 0 4px;">UPI ID: <strong id="upi-id-display">yourname@okaxis</strong></p>
+    <p style="font-size:13px; margin:14px 0 4px;">Merchant: <strong>UNIQUE PANDA</strong></p>
     <a id="upi-direct-app-btn" href="#" style="display:inline-block; margin:10px 0 14px; padding:10px 18px; background:#1E1E1E; color:#fff; border-radius:999px; text-decoration:none; font-size:13px;">Open UPI App Directly (Mobile)</a>
 
     <div style="text-align:left; margin-top:8px;">
@@ -3423,8 +3446,9 @@ let codMeta = null;
 <script>
   let pendingUpiOrderCallback = null;
 
-  function openUpiQrPopup(totalAmount, orderNote = "UNIQUE PANDA Order", onConfirm = null) {
-    const merchantUpiId = "ayushmisra18857-1@okicici"; // Replace with your real UPI ID
+  function openUpiQrPopup(totalAmount, orderNote = "UNIQUE PANDA Order", onConfirm = null, initialUtr = "") {
+    // Google Pay for Business verification ke baad apni active Merchant UPI ID yahan daalein:
+    const merchantUpiId = "ayushmisra18857-1@okicici";
     const merchantName = "UNIQUE PANDA";
     const formattedAmount = Number(totalAmount || 0).toFixed(2);
 
@@ -3432,10 +3456,11 @@ let codMeta = null;
     const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=${encodeURIComponent(upiUri)}`;
 
     document.getElementById("upi-modal-amount").textContent = formattedAmount;
-    document.getElementById("upi-id-display").textContent = merchantUpiId;
+    const upiIdEl = document.getElementById("upi-id-display");
+    if (upiIdEl) upiIdEl.textContent = merchantName;
     document.getElementById("upi-qr-image").src = qrApiUrl;
     document.getElementById("upi-direct-app-btn").href = upiUri;
-    document.getElementById("upi-utr-input").value = "";
+    document.getElementById("upi-utr-input").value = initialUtr || "";
     pendingUpiOrderCallback = onConfirm;
     document.getElementById("upi-qr-modal").style.display = "flex";
   }
