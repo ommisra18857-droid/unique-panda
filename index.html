@@ -1763,7 +1763,7 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
             renderCatalog();
             updateHeroSpotlight();
           }
-          }
+
           // Fetch live orders from Supabase so orders from any device appear in Admin
           const { data: remoteOrders, error: ordErr } = await supabaseClient
             .from('orders')
