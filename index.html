@@ -3332,7 +3332,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
         .join('');
     }
 
-    function addCustomerReviewFromAdmin(e) {
+    async function addCustomerReviewFromAdmin(e) {
       e.preventDefault();
       const productId = document.getElementById('adminRevProductSelect').value;
       const customerName = document.getElementById('adminRevCustomerName').value.trim();
