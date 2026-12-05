@@ -1812,6 +1812,17 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         .eq('id', String(revId));
       if (error) console.error('Supabase review delete failed:', error);
     }
+    async function syncOrderPaymentAndStatus(order) {
+      if (!supabaseClient || !order) return;
+      const { error } = await supabaseClient
+        .from('orders')
+        .update({
+          payment_status: order.paymentStatus || 'Pending',
+          order_status: order.orderStatus || 'New'
+        })
+        .eq('id', String(order.id));
+      if (error) console.error('Supabase order update failed:', error);
+    }
     // Initialize optional Supabase client if configured by administrator
     async function initSupabaseIfConfigured() {
       if (state.supabaseConfig.url && state.supabaseConfig.anonKey && window.supabase) {
@@ -1862,6 +1873,9 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
               subtotal: Number(o.subtotal || 0),
               shipping: Number(o.shipping || 0),
               total: Number(o.total || 0),
+              total: Number(o.total || 0),
+        paymentStatus: o.payment_status || o.paymentStatus || 'Pending',
+        orderStatus: o.order_status || o.orderStatus || 'New',
               paymentMethod: o.payment_method || '',
               paymentStatus: o.payment_status || 'Pending',
               upiRef: o.upi_ref || '',
@@ -3141,6 +3155,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       if (order) {
         order.paymentStatus = order.paymentStatus === 'Paid' ? 'Pending' : 'Paid';
         persistState();
+        syncOrderPaymentAndStatus(order);
         renderAdminOrders();
         showToast(`Payment status updated to ${order.paymentStatus}.`);
       }
