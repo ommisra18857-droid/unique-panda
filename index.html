@@ -1784,6 +1784,34 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         .eq('id', String(productId));
       if (error) console.error('Supabase product delete failed:', error);
     }
+    function toSupabaseReview(r) {
+      return {
+        id: String(r.id),
+        product_id: String(r.productId),
+        customer_name: r.customerName,
+        rating: Number(r.rating) || 5,
+        comment: r.comment,
+        status: r.status || 'Approved',
+        admin_reply: r.adminReply || ''
+      };
+    }
+
+    async function syncReviewUpsert(rev) {
+      if (!supabaseClient || !rev) return;
+      const { error } = await supabaseClient
+        .from('reviews')
+        .upsert(toSupabaseReview(rev), { onConflict: 'id' });
+      if (error) console.error('Supabase review save failed:', error);
+    }
+
+    async function syncReviewDelete(revId) {
+      if (!supabaseClient || !revId) return;
+      const { error } = await supabaseClient
+        .from('reviews')
+        .delete()
+        .eq('id', String(revId));
+      if (error) console.error('Supabase review delete failed:', error);
+    }
     // Initialize optional Supabase client if configured by administrator
     async function initSupabaseIfConfigured() {
       if (state.supabaseConfig.url && state.supabaseConfig.anonKey && window.supabase) {
@@ -1849,6 +1877,32 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
             if (typeof renderAdmin === 'function') renderAdmin();
           } else if (ordErr) {
             console.warn('Supabase orders fetch note:', ordErr.message || ordErr);
+          }
+          // Fetch reviews from Supabase so they appear across devices & incognito tabs
+          const { data: remoteReviews, error: revErr } = await supabaseClient
+            .from('reviews')
+            .select('*');
+
+          if (!revErr && Array.isArray(remoteReviews)) {
+            const mappedRemoteReviews = remoteReviews.map(r => ({
+              id: r.id,
+              productId: r.product_id,
+              customerName: r.customer_name || '',
+              rating: Number(r.rating || 5),
+              comment: r.comment || '',
+              status: r.status || 'Approved',
+              adminReply: r.admin_reply || '',
+              date: r.created_at ? String(r.created_at).split('T')[0] : new Date().toISOString().split('T')[0]
+            }));
+
+            const remoteRevIds = new Set(mappedRemoteReviews.map(x => String(x.id)));
+            const localOnlyReviews = (state.reviews || []).filter(x => !remoteRevIds.has(String(x.id)));
+            state.reviews = [...mappedRemoteReviews, ...localOnlyReviews];
+            persistState();
+            renderCatalog();
+            if (typeof renderAdminReviews === 'function') renderAdminReviews();
+          } else if (revErr) {
+            console.warn('Supabase reviews fetch note:', revErr.message || revErr);
           }
         } catch (err) {
           console.warn('Supabase sync fallback to local storage:', err);
@@ -3302,6 +3356,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
 
       state.reviews.unshift(newRev);
       persistState();
+      await syncReviewUpsert(newRev);
       e.target.reset();
       populateAdminReviewProductDropdown();
       renderAdminReviews();
@@ -3363,6 +3418,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       if (rev) {
         rev.status = status;
         persistState();
+        syncReviewUpsert(rev);
         renderAdminReviews();
         renderAdminKpis();
         renderCatalog();
@@ -3373,6 +3429,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
     function deleteReview(revId) {
       state.reviews = state.reviews.filter(r => r.id !== revId);
       persistState();
+      syncReviewDelete(revId);
       renderAdminReviews();
       renderAdminKpis();
       renderCatalog();
@@ -3385,6 +3442,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       if (rev && input) {
         rev.adminReply = input.value.trim();
         persistState();
+        syncReviewUpsert(rev);
         renderAdminReviews();
         showToast('Official store reply saved.');
       }
