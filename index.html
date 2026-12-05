@@ -746,14 +746,66 @@
         </form>
       </div>
 
-      <!-- Customer Reviews Moderation Queue -->
-      <div class="bg-white p-6 rounded-2xl border border-charcoal/10 space-y-4">
-        <h3 class="text-xl font-semibold text-charcoal">Customer Reviews Moderation</h3>
+      <!-- Manual Customer Review Entry + Moderation Queue -->
+      <div class="bg-white p-6 rounded-2xl border border-charcoal/10 space-y-5">
+        <div>
+          <h3 class="text-xl font-semibold text-charcoal">Add Customer Review &amp; Manage Reviews</h3>
+          <p class="text-xs text-charcoal-light">Customer se mile feedback ka naam, product, rating aur review yahan khud daalein.</p>
+        </div>
+
+        <form onsubmit="addCustomerReviewFromAdmin(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-2xl bg-ivory border border-charcoal/10 text-xs">
+          <div class="md:col-span-4">
+            <label class="block font-semibold text-charcoal mb-1">Select Product *</label>
+            <select id="adminRevProductSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="md:col-span-4">
+            <label class="block font-semibold text-charcoal mb-1">Customer Name *</label>
+            <input type="text" id="adminRevCustomerName" required placeholder="e.g., Priya Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block font-semibold text-charcoal mb-1">Rating *</label>
+            <select id="adminRevRating" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block font-semibold text-charcoal mb-1">Visibility</label>
+            <select id="adminRevStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              <option value="Approved">Publish Now</option>
+              <option value="Pending">Save Draft</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-8">
+            <label class="block font-semibold text-charcoal mb-1">Customer Review *</label>
+            <input type="text" id="adminRevComment" required placeholder="Customer ne product ke baare mein kya review diya..." class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div class="md:col-span-4">
+            <label class="block font-semibold text-charcoal mb-1">Store Reply (Optional)</label>
+            <input type="text" id="adminRevReply" placeholder="Optional response..." class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
+          </div>
+
+          <div class="md:col-span-12 flex justify-end pt-1">
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-charcoal text-ivory hover:bg-sage-dark font-semibold">
+              + Add Customer Review
+            </button>
+          </div>
+        </form>
+
         <div id="adminReviewsList" class="space-y-4">
           <!-- Rendered dynamically -->
         </div>
       </div>
-    </div>
 
     <!-- TAB 4: EDITABLE POLICIES & CONTACT -->
     <div id="adminTab-policies" class="admin-tab-panel hidden space-y-6">
@@ -2316,49 +2368,36 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
           </div>
         </div>
 
-        <!-- Genuine Customer Reviews Section -->
-        <div class="pt-8 border-t border-charcoal/10 grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div class="md:col-span-7 space-y-4">
+<!-- Genuine Customer Reviews Section (Read-only for shoppers; added by Admin) -->
+        <div class="pt-8 border-t border-charcoal/10 space-y-4">
+          <div class="flex items-center justify-between">
             <h3 class="text-2xl font-semibold text-charcoal">Customer Reviews (${approvedReviews.length})</h3>
-            ${approvedReviews.length === 0 ? `
-              <p class="text-xs text-charcoal-light bg-white p-4 rounded-2xl border border-charcoal/10">
-                No published reviews for this piece yet. Share your genuine experience after trying it!
-              </p>
-            ` : approvedReviews.map(rev => `
-              <div class="bg-white p-4 rounded-2xl border border-charcoal/10 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-sm font-semibold text-charcoal">${rev.customerName}</span>
-                  <span class="text-xs text-amber-600 font-bold">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}</span>
-                </div>
-                <p class="text-xs text-charcoal-light leading-relaxed">${rev.comment}</p>
-                ${rev.adminReply ? `
-                  <div class="mt-2 pl-3 border-l-2 border-sage text-[11px] text-sage-dark bg-sage-light/40 p-2 rounded-r-xl">
-                    <strong>UNIQUE PANDA Response:</strong> ${rev.adminReply}
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sage-light text-sage-dark font-medium">
+              Verified by Store
+            </span>
+          </div>
+          ${approvedReviews.length === 0 ? `
+            <p class="text-xs text-charcoal-light bg-white p-4 rounded-2xl border border-charcoal/10">
+              No published reviews for this piece yet.
+            </p>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${approvedReviews.map(rev => `
+                <div class="bg-white p-4 rounded-2xl border border-charcoal/10 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-charcoal">${rev.customerName}</span>
+                    <span class="text-xs text-amber-600 font-bold">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}</span>
                   </div>
-                ` : ''}
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Submit Genuine Review Form -->
-          <div class="md:col-span-5 bg-white p-5 rounded-2xl border border-charcoal/10 space-y-3 self-start">
-            <h4 class="text-lg font-semibold text-charcoal">Write a Review</h4>
-            <p class="text-[11px] text-charcoal-light">All customer reviews are moderated by our team for authenticity before publishing.</p>
-            <form onsubmit="submitCustomerReview(event, '${product.id}')" class="space-y-3">
-              <input type="text" id="revCustomerName" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-ivory text-xs outline-none" />
-              <select id="revCustomerRating" class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-ivory text-xs outline-none">
-                <option value="5">★★★★★ (5 — Exceptional)</option>
-                <option value="4">★★★★☆ (4 — Very Good)</option>
-                <option value="3">★★★☆☆ (3 — Good)</option>
-                <option value="2">★★☆☆☆ (2 — Fair)</option>
-                <option value="1">★☆☆☆☆ (1 — Needs Improvement)</option>
-              </select>
-              <textarea id="revCustomerComment" rows="3" required placeholder="Share your honest thoughts on quality, finish, and packaging..." class="w-full px-3.5 py-2 rounded-xl border border-charcoal/15 bg-ivory text-xs outline-none"></textarea>
-              <button type="submit" class="w-full py-2.5 rounded-full bg-sage-dark text-ivory hover:bg-charcoal text-xs font-semibold">
-                Submit Review
-              </button>
-            </form>
-          </div>
+                  <p class="text-xs text-charcoal-light leading-relaxed">${rev.comment}</p>
+                  ${rev.adminReply ? `
+                    <div class="mt-2 pl-3 border-l-2 border-sage text-[11px] text-sage-dark bg-sage-light/40 p-2 rounded-r-xl">
+                      <strong>UNIQUE PANDA Response:</strong> ${rev.adminReply}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `}
         </div>
       `;
 
@@ -3230,11 +3269,54 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       showToast('Product removed from catalog.');
     }
 
-    // --- Admin Reviews & Curator Notes ---
+// --- Admin Reviews & Curator Notes ---
+    function populateAdminReviewProductDropdown() {
+      const select = document.getElementById('adminRevProductSelect');
+      if (!select) return;
+      select.innerHTML = state.products
+        .map(p => `<option value="${p.id}">${p.name}</option>`)
+        .join('');
+    }
+
+    function addCustomerReviewFromAdmin(e) {
+      e.preventDefault();
+      const productId = document.getElementById('adminRevProductSelect').value;
+      const customerName = document.getElementById('adminRevCustomerName').value.trim();
+      const rating = Number(document.getElementById('adminRevRating').value);
+      const status = document.getElementById('adminRevStatus').value;
+      const comment = document.getElementById('adminRevComment').value.trim();
+      const adminReply = document.getElementById('adminRevReply').value.trim();
+
+      if (!productId || !customerName || !comment) return;
+
+      const newRev = {
+        id: 'rev-' + Date.now(),
+        productId,
+        customerName,
+        rating,
+        comment,
+        status,
+        adminReply,
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      state.reviews.unshift(newRev);
+      persistState();
+      e.target.reset();
+      populateAdminReviewProductDropdown();
+      renderAdminReviews();
+      renderAdminKpis();
+      renderCatalog();
+      showToast(status === 'Approved' ? 'Customer review published to product page.' : 'Customer review saved as draft.');
+    }
+
     function renderAdminReviews() {
+      populateAdminReviewProductDropdown();
       const container = document.getElementById('adminReviewsList');
+      if (!container) return;
+
       if (state.reviews.length === 0) {
-        container.innerHTML = `<p class="text-xs text-charcoal-light">No customer reviews submitted yet.</p>`;
+        container.innerHTML = `<p class="text-xs text-charcoal-light">No customer reviews added yet.</p>`;
         return;
       }
 
@@ -3253,9 +3335,9 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
                   rev.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' :
                   rev.status === 'Hidden' ? 'bg-gray-200 text-gray-700' : 'bg-amber-100 text-amber-800'
                 }">${rev.status}</span>
-                <button type="button" onclick="moderateReview('${rev.id}', 'Approved')" class="px-2.5 py-1 rounded-lg bg-sage-dark text-ivory font-medium">Approve</button>
+                <button type="button" onclick="moderateReview('${rev.id}', 'Approved')" class="px-2.5 py-1 rounded-lg bg-sage-dark text-ivory font-medium">Publish</button>
                 <button type="button" onclick="moderateReview('${rev.id}', 'Hidden')" class="px-2.5 py-1 rounded-lg bg-white border border-charcoal/15 font-medium">Hide</button>
-                <button type="button" onclick="deleteReview('${rev.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-medium">Reject</button>
+                <button type="button" onclick="deleteReview('${rev.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-medium">Delete</button>
               </div>
             </div>
             <p class="text-charcoal-light leading-relaxed">"${rev.comment}"</p>
@@ -3283,6 +3365,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
         persistState();
         renderAdminReviews();
         renderAdminKpis();
+        renderCatalog();
         showToast(`Review status set to ${status}.`);
       }
     }
@@ -3292,7 +3375,8 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       persistState();
       renderAdminReviews();
       renderAdminKpis();
-      showToast('Review rejected and removed.');
+      renderCatalog();
+      showToast('Review removed.');
     }
 
     function saveReviewReply(revId) {
@@ -3312,6 +3396,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       const quote = document.getElementById('adminTestimonialQuote').value.trim();
       state.testimonials.unshift({ id: 'cur-' + Date.now(), author, quote });
       persistState();
+      renderAdminTestimonials();
       e.target.reset();
       showToast('Curator note published to homepage.');
     }
