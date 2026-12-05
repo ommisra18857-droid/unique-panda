@@ -3118,6 +3118,18 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       if (order) {
         order.orderStatus = newStatus;
         persistState();
+        async function syncOrderToSupabase(order) {
+  if (!supabaseClient || !order) return;
+  const payload = {
+    id: String(order.id),
+    status: order.status || 'New',
+    payment_status: order.paymentStatus || order.payment_status || 'Paid'
+  };
+  const { error } = await supabaseClient
+    .from('orders')
+    .upsert(payload, { onConflict: 'id' });
+  if (error) console.error('Supabase order update failed:', error);
+}
         renderAdminKpis();
         renderAdminOrders();
         showToast(`Order ${orderId} updated to "${newStatus}".`);
