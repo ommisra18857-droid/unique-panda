@@ -1823,8 +1823,9 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         .eq('id', String(order.id));
       if (error) console.error('Supabase order update failed:', error);
     }
-    async function syncOrderInsertOrUpdate(order) {
+async function syncOrderInsertOrUpdate(order) {
       if (!supabaseClient || !order) return;
+      const initialStatus = order.orderStatus || order.status || 'New';
       const payload = {
         id: String(order.id),
         customer_name: order.customerName || '',
@@ -1832,15 +1833,14 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         address: order.address || '',
         city: order.city || '',
         state: order.state || '',
-        pincode: order.pincode || '',
+        pin: order.pincode || order.pin || '',
         items: order.items || [],
-        subtotal: Number(order.subtotal || 0),
-        shipping: Number(order.shipping || 0),
         total: Number(order.total || 0),
         payment_method: order.paymentMethod || '',
         payment_status: order.paymentStatus || 'Pending',
         upi_ref: order.upiRef || '',
-        order_status: order.orderStatus || 'New',
+        status: initialStatus,
+        order_status: initialStatus,
         notes: order.notes || '',
         created_at: order.createdAt || new Date().toISOString()
       };
