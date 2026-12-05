@@ -1823,6 +1823,32 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
         .eq('id', String(order.id));
       if (error) console.error('Supabase order update failed:', error);
     }
+    async function syncOrderInsertOrUpdate(order) {
+      if (!supabaseClient || !order) return;
+      const payload = {
+        id: String(order.id),
+        customer_name: order.customerName || '',
+        mobile: order.mobile || '',
+        address: order.address || '',
+        city: order.city || '',
+        state: order.state || '',
+        pincode: order.pincode || '',
+        items: order.items || [],
+        subtotal: Number(order.subtotal || 0),
+        shipping: Number(order.shipping || 0),
+        total: Number(order.total || 0),
+        payment_method: order.paymentMethod || '',
+        payment_status: order.paymentStatus || 'Pending',
+        upi_ref: order.upiRef || '',
+        order_status: order.orderStatus || 'New',
+        notes: order.notes || '',
+        created_at: order.createdAt || new Date().toISOString()
+      };
+      const { error } = await supabaseClient
+        .from('orders')
+        .upsert(payload, { onConflict: 'id' });
+      if (error) console.error('Supabase order insert failed:', error);
+    }
     // Initialize optional Supabase client if configured by administrator
     async function initSupabaseIfConfigured() {
       if (state.supabaseConfig.url && state.supabaseConfig.anonKey && window.supabase) {
@@ -2773,39 +2799,9 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       state.orders.unshift(newOrder);
       state.cart = [];
       persistState();
+      syncOrderInsertOrUpdate(newOrder);
       updateCartUI();
       renderCatalog();
-
-      if (supabaseClient) {
-        try {
-          const initialStatus = newOrder.orderStatus || newOrder.status || 'New';
-          const { error: insertErr } = await supabaseClient
-            .from('orders')
-            .insert([{
-              id: newOrder.id,
-              customer_name: newOrder.customerName,
-              mobile: newOrder.mobile,
-              address: newOrder.address,
-              city: newOrder.city,
-              state: newOrder.state,
-              pin: newOrder.pincode || newOrder.pin || '',
-              notes: newOrder.notes || '',
-              items: newOrder.items || [],
-              total: newOrder.total,
-              payment_method: newOrder.paymentMethod,
-              payment_status: newOrder.paymentStatus || 'Pending',
-              upi_ref: newOrder.upiRef || '',
-              status: initialStatus,
-              order_status: initialStatus
-            }]);
-
-          if (insertErr) {
-            console.error('Supabase order insert failed:', insertErr);
-          }
-        } catch (err) {
-          console.warn('Supabase order sync note:', err);
-        }
-      }
 
       document.getElementById('checkoutBody').innerHTML = `
         <div class="text-center py-6 space-y-4">
