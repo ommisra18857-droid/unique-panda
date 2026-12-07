@@ -2788,12 +2788,13 @@ async function syncOrderInsertOrUpdate(order) {
     }
 
 async function finalizeAndPersistOrder(newOrder, codMeta = null) {
-      // Deduct manual stock for ordered products
+     // Deduct manual stock for ordered products & sync with Supabase
       newOrder.items.forEach(orderedItem => {
         const prod = state.products.find(p => p.id === orderedItem.productId);
         if (prod) {
-          prod.stock = Math.max(0, prod.stock - orderedItem.qty);
+          prod.stock = Math.max(0, Number(prod.stock || 0) - Number(orderedItem.qty || 0));
           if (prod.stock === 0) prod.outOfStock = true;
+          syncProductUpsert(prod);
         }
       });
 
@@ -2852,6 +2853,18 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
       const totals = computeCartTotals();
       if (totals.enrichedItems.length === 0) return;
 
+      const overStockItem = totals.enrichedItems.find(
+        item => item.product.outOfStock || Number(item.product.stock || 0) < Number(item.qty || 0)
+      );
+      if (overStockItem) {
+        const available = Math.max(0, Number(overStockItem.product.stock || 0));
+        showToast(
+          available > 0
+            ? `Only ${available} unit(s) available for "${overStockItem.product.name}". Please adjust quantity.`
+            : `"${overStockItem.product.name}" is currently out of stock.`
+        );
+        return;
+      }
       const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
       const formUpiRef = document.getElementById('chkUpiRef').value.trim();
 
@@ -3253,6 +3266,18 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
         prod.stock = Math.max(0, Number(newStock));
         if (prod.stock > 0) prod.outOfStock = false;
         persistState();
+        function quickUpdateStock(productId, newStock) {
+      const prod = state.products.find(p => p.id === productId);
+      if (prod) {
+        prod.stock = Math.max(0, Number(newStock));
+        if (prod.stock > 0) prod.outOfStock = false;
+        persistState();
+        syncProductUpsert(prod);
+        renderAdminProducts();
+        renderAdminKpis();
+        showToast(`Stock updated for ${prod.name}.`);
+      }
+    }
         renderAdminProducts();
         renderAdminKpis();
         showToast(`Stock updated for ${prod.name}.`);
