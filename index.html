@@ -163,7 +163,7 @@
   <div class="relative z-30 bg-charcoal text-ivory text-xs tracking-widest uppercase py-2.5 px-4 text-center">
     <span class="inline-flex items-center gap-2">
       <span class="w-1.5 h-1.5 rounded-full bg-blush inline-block"></span>
-      Complimentary Insured Delivery on Orders Above ₹1,999 &bull; Handcrafted Own &amp; Partner Creations
+      Complimentary Insured Delivery on Orders Above ₹499 &bull; Handcrafted Own &amp; Partner Creations
       <span class="w-1.5 h-1.5 rounded-full bg-sage inline-block"></span>
     </span>
   </div>
@@ -1661,7 +1661,7 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
       },
       shipping: {
         title: 'Shipping and Delivery Policy',
-        content: `• Dispatch Timeline: Orders placed before 2:00 PM IST are inspected, carefully cushioned in eco-friendly packaging, and dispatched within 24–48 business hours.\n• Delivery Window: Metro cities typically receive orders within 2–4 business days; other regions across India within 4–7 business days.\n• Shipping Charges: Free insured shipping on all orders above ₹1,999. A flat ₹99 handling fee applies to orders below ₹1,999.`
+        content: `• Dispatch Timeline: Orders placed before 2:00 PM IST are inspected, carefully cushioned in eco-friendly packaging, and dispatched within 24–48 business hours.\n• Delivery Window: Metro cities typically receive orders within 2–4 business days; other regions across India within 4–7 business days.\n• Shipping Charges: Free insured shipping on all orders above ₹499. A flat ₹99 handling fee applies to orders below ₹499.`
       },
       exchange: {
         title: '7-Day Exchange Policy',
@@ -2625,7 +2625,7 @@ async function syncOrderInsertOrUpdate(order) {
         .filter(Boolean);
 
       const savings = originalTotal - discountedSubtotal;
-      const shipping = discountedSubtotal === 0 || discountedSubtotal >= 1999 ? 0 : 99;
+      const shipping = discountedSubtotal === 0 || discountedSubtotal > 499 ? 0 : 99;
       const finalTotal = discountedSubtotal + shipping;
 
       return { enrichedItems, originalTotal, discountedSubtotal, savings, shipping, finalTotal, totalCount };
