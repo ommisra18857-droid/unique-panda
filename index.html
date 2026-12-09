@@ -52,9 +52,9 @@
   <style>
     /* Custom subtle Japanese aesthetic rules */
     body {
-      background-color: #FAF7F2;
-      color: #232625;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #FFF5F9 0%, #FDF0F6 45%, #F8EBF7 100%);
+      color: #362132;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
 
@@ -234,7 +234,10 @@
               <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
             </svg>
           </div>
-
+<a href="https://wa.me/918770544965?text=Hi%20UNIQUE%20PANDA%2C%20I%20need%20more%20info!" target="_blank" rel="noopener"
+             class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition">
+            <span>💬</span> Connect on W/P
+          </a>
           <!-- Admin Portal Button -->
           <button
             type="button"
@@ -446,6 +449,10 @@
       <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
         <!-- Rendered dynamically by JS -->
       </div>
+      <!-- Dynamic Sub-Category Pills -->
+        <div id="subCategoryBar" class="hidden mt-5 p-4 rounded-2xl bg-white/80 backdrop-blur border border-blush/50 shadow-zen">
+          <div id="subCategoryContainer" class="flex flex-wrap items-center gap-2"></div>
+        </div>
     </section>
 
     <!-- 3. PROMOTIONAL BANNER (SEASONAL SAKURA & BAMBOO) -->
@@ -1377,17 +1384,23 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
             <input type="text" id="editProdName" required placeholder="e.g., Uji Matcha Bamboo Whisk Set" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none" />
           </div>
 
-          <div>
-            <label class="block font-semibold text-charcoal mb-1">Category *</label>
-<select id="editProdCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
-              <option value="Stationery & Arts">Stationery &amp; Arts</option>
-              <option value="Home Essentials">Home Essentials</option>
-              <option value="Women Wear">Women Wear</option>
-              <option value="Men Wear">Men Wear</option>
-              <option value="Jewellery">Jewellery</option>
-              <option value="Shoes & Sandals">Shoes &amp; Sandals</option>
-              <option value="Decor">Decor</option>
-            </select>
+         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-charcoal mb-1">Category *</label>
+              <select id="editProdCategory" onchange="updateAdminSubCategoryOptions()" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+                <option value="Women">Women</option>
+                <option value="Men">Men</option>
+                <option value="Kids">Kids</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Home Decor & Essentials">Home Decor &amp; Essentials</option>
+                <option value="18+">18+</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-charcoal mb-1">Sub-Category *</label>
+              <select id="editProdSubCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white outline-none">
+              </select>
+            </div>
           </div>
 
           <div>
@@ -1677,15 +1690,70 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
       }
     };
 
-const CATEGORIES = [
-      { name: 'All', subtitle: 'Full Collection', icon: '✦' },
-      { name: 'Stationery & Arts', subtitle: 'Washi, Sketchbooks & Art', icon: '🖌️' },
-      { name: 'Home Essentials', subtitle: 'Daily & Living Basics', icon: '🏠' },
-      { name: 'Women Wear', subtitle: 'Apparel, Silk & Ethnic', icon: '👗' },
-      { name: 'Men Wear', subtitle: 'Shirts, Kurtas & Layering', icon: '👔' },
-      { name: 'Jewellery', subtitle: 'Rings, Necklaces & Craft', icon: '💍' },
-      { name: 'Shoes & Sandals', subtitle: 'Footwear & Slides', icon: '👡' },
-      { name: 'Decor', subtitle: 'Vases, Accents & Lighting', icon: '🕯️' }
+const CATEGORY_TREE = {
+      'Women': {
+        subtitle: 'Footwear, Wear & Sarees',
+        icon: '🌸',
+        cardBg: 'from-pink-100/90 to-rose-50 border-pink-200',
+        groups: {
+          'Footwear': ['Sandals', 'Heels', 'Shoes'],
+          'Bottomwear': ['Jeans', 'Trousers', 'Skirts'],
+          'Topwear': ['Tops', 'Kurtis', 'Shirts'],
+          'Sarees': ['Sarees']
+        }
+      },
+      'Men': {
+        subtitle: 'Footwear, Top & Bottomwear',
+        icon: '🕶️',
+        cardBg: 'from-sky-100/90 to-indigo-50 border-sky-200',
+        groups: {
+          'Footwear': ['Shoes', 'Sandals', 'Slippers'],
+          'Topwear': ['Shirts', 'T-Shirts'],
+          'Bottomwear': ['Jeans', 'Trousers']
+        }
+      },
+      'Kids': {
+        subtitle: 'Clothing, Footwear & Toys',
+        icon: '🐼',
+        cardBg: 'from-emerald-100/90 to-teal-50 border-emerald-200',
+        groups: {
+          'Kids Collection': ['Clothing', 'Footwear', 'Toys']
+        }
+      },
+      'Stationery': {
+        subtitle: 'Notebooks, Pens & Art',
+        icon: '✏️',
+        cardBg: 'from-amber-100/90 to-orange-50 border-amber-200',
+        groups: {
+          'Stationery': ['Notebooks', 'Pens & Pencils', 'Art Supplies']
+        }
+      },
+      'Home Decor & Essentials': {
+        subtitle: 'Wall Decor, Lights & Daily',
+        icon: '🏮',
+        cardBg: 'from-lime-100/90 to-emerald-50 border-lime-200',
+        groups: {
+          'Home': ['Wall Decor', 'Lighting', 'Daily Essentials']
+        }
+      },
+      '18+': {
+        subtitle: 'Curated Adult Collection',
+        icon: '🔞',
+        cardBg: 'from-purple-100/90 to-fuchsia-50 border-purple-200',
+        groups: {
+          'Special': ['18+ Essentials']
+        }
+      }
+    };
+
+    const CATEGORIES = [
+      { name: 'All', subtitle: 'Full Collection', icon: '✦', cardBg: 'from-rose-100/80 to-purple-100/70 border-pink-200' },
+      ...Object.entries(CATEGORY_TREE).map(([name, cfg]) => ({
+        name,
+        subtitle: cfg.subtitle,
+        icon: cfg.icon,
+        cardBg: cfg.cardBg
+      }))
     ];
     // =========================================================================
     // 2. APPLICATION STATE & LOCALSTORAGE / SUPABASE PERSISTENCE
@@ -2091,6 +2159,7 @@ async function syncOrderInsertOrUpdate(order) {
       return state.products
         .filter(p => {
           if (state.filters.category !== 'All' && p.category !== state.filters.category) return false;
+          if (state.filters.subCategory && state.filters.subCategory !== 'All' && (p.subCategory || '') !== state.filters.subCategory) return false;
           if (state.filters.source !== 'All' && p.shopSource !== state.filters.source) return false;
           if (state.filters.discountOnly) {
             const pricing = calculateProductPricing(p);
@@ -2248,10 +2317,77 @@ async function syncOrderInsertOrUpdate(order) {
     // 5. FILTER & SEARCH HANDLERS
     // =========================================================================
     function selectCategory(catName) {
+      if (catName === '18+' && state.filters.category !== '18+') {
+        const ok = confirm('This section contains 18+ items. Please confirm you are 18 years or older to continue.');
+        if (!ok) return;
+      }
       state.filters.category = catName;
-      document.getElementById('catalogHeading').textContent = catName === 'All' ? 'All Curated Products' : catName;
+      state.filters.subCategory = 'All';
+      const heading = document.getElementById('catalogHeading');
+      if (heading) {
+        heading.textContent = catName === 'All' ? 'All Curated Products' : catName;
+      }
       renderCategories();
+      renderSubCategories();
       renderCatalog();
+    }
+
+    function selectSubCategory(subName) {
+      state.filters.subCategory = subName;
+      const heading = document.getElementById('catalogHeading');
+      if (heading) {
+        heading.textContent = state.filters.category === 'All'
+          ? 'All Curated Products'
+          : (subName === 'All' ? state.filters.category : `${state.filters.category} — ${subName}`);
+      }
+      renderSubCategories();
+      renderCatalog();
+    }
+
+    function renderSubCategories() {
+      const bar = document.getElementById('subCategoryBar');
+      const container = document.getElementById('subCategoryContainer');
+      if (!bar || !container) return;
+
+      const tree = CATEGORY_TREE[state.filters.category];
+      if (!tree) {
+        bar.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const currentSub = state.filters.subCategory || 'All';
+      const allActive = currentSub === 'All';
+      let html = `<button type="button" onclick="selectSubCategory('All')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${allActive ? 'bg-sage text-white shadow-sm' : 'bg-ivory text-charcoal hover:bg-blush-light'}">All ${state.filters.category}</button>`;
+
+      Object.entries(tree.groups).forEach(([groupName, items]) => {
+        html += `<span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted ml-2 mr-1">${groupName}:</span>`;
+        items.forEach(sub => {
+          const active = currentSub === sub;
+          html += `<button type="button" onclick="selectSubCategory('${sub.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-charcoal/15 hover:border-sage'}">${sub}</button>`;
+        });
+      });
+
+      container.innerHTML = html;
+    }
+
+    function updateAdminSubCategoryOptions(selectedSub = '') {
+      const catEl = document.getElementById('editProdCategory');
+      const subEl = document.getElementById('editProdSubCategory');
+      if (!catEl || !subEl) return;
+
+      const tree = CATEGORY_TREE[catEl.value];
+      const options = [];
+      if (tree) {
+        Object.entries(tree.groups).forEach(([grp, items]) => {
+          items.forEach(item => options.push({ label: `${grp} → ${item}`, value: item }));
+        });
+      }
+      subEl.innerHTML = options.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+      if (selectedSub && options.some(o => o.value === selectedSub)) {
+        subEl.value = selectedSub;
+      }
     }
 
     function handleSearch(query) {
@@ -3311,6 +3447,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
         document.getElementById('editProdId').value = p.id;
         document.getElementById('editProdName').value = p.name;
         document.getElementById('editProdCategory').value = p.category;
+        updateAdminSubCategoryOptions(p.subCategory || '');
         document.getElementById('editProdSource').value = p.shopSource;
         document.getElementById('editProdPrice').value = p.price;
         document.getElementById('editProdStock').value = p.stock;
@@ -3327,6 +3464,8 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
         document.getElementById('editProdId').value = '';
         document.getElementById('editProdSizes').value = 'Standard';
         document.getElementById('editProdColors').value = 'Warm Ivory, Sage Green';
+        updateAdminSubCategoryOptions('');
+```[cite: 10]
       }
 
       document.getElementById('productEditorModal').classList.remove('hidden');
@@ -3339,6 +3478,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
         id: existingId || 'up-' + Date.now(),
         name: document.getElementById('editProdName').value.trim(),
         category: document.getElementById('editProdCategory').value,
+        subCategory: document.getElementById('editProdSubCategory')?.value || '',
         shopSource: document.getElementById('editProdSource').value,
         price: Number(document.getElementById('editProdPrice').value),
         stock: Number(document.getElementById('editProdStock').value),
