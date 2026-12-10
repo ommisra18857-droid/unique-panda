@@ -2138,17 +2138,13 @@ function updateHeroSpotlight(manualStep = 0) {
     }, 5000);
   }
 }
-    function openHeroProduct() {
-     function openHeroProduct() {
+function openHeroProduct() {
   const list = getFeaturedSpotlightList();
   const heroProduct = list[heroSpotlightIndex] || (typeof getFeaturedSpotlightProduct === 'function' ? getFeaturedSpotlightProduct() : null);
   if (heroProduct) {
     openProductDetail(heroProduct.id);
   }
 }
-      if (heroProduct) {
-        openProductDetail(heroProduct.id);
-      }
     }  
 
     function renderCategories() {
