@@ -2087,6 +2087,7 @@ function getFeaturedSpotlightList() {
   if (featured.length > 0) return featured.slice(0, 6);
   const fallback = typeof getFeaturedSpotlightProduct === 'function' ? getFeaturedSpotlightProduct() : null;
   return fallback ? [fallback] : [];
+}
 function updateHeroSpotlight(manualStep = 0) {
   const list = getFeaturedSpotlightList();
   if (!list.length) return;
