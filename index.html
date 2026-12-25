@@ -1395,7 +1395,6 @@ create policy "Admin all policies" on policies for all using (auth.role() = 'aut
                 <option value="Kids">Kids</option>
                 <option value="Stationery">Stationery</option>
                 <option value="Home Decor & Essentials">Home Decor &amp; Essentials</option>
-                <option value="18+">18+</option>
               </select>
             </div>
             <div>
@@ -1736,14 +1735,6 @@ const CATEGORY_TREE = {
         cardBg: 'from-lime-100/90 to-emerald-50 border-lime-200',
         groups: {
           'Home': ['Wall Decor', 'Lighting', 'Daily Essentials']
-        }
-      },
-      '18+': {
-        subtitle: 'Curated Adult Collection',
-        icon: '🔞',
-        cardBg: 'from-purple-100/90 to-fuchsia-50 border-purple-200',
-        groups: {
-          'Special': ['18+ Essentials']
         }
       }
     };
@@ -2338,10 +2329,6 @@ const mediaList = String(product.image || '').split(',').map(s => s.trim()).filt
     // 5. FILTER & SEARCH HANDLERS
     // =========================================================================
     function selectCategory(catName) {
-      if (catName === '18+' && state.filters.category !== '18+') {
-        const ok = confirm('This section contains 18+ items. Please confirm you are 18 years or older to continue.');
-        if (!ok) return;
-      }
       state.filters.category = catName;
       state.filters.subCategory = 'All';
       const heading = document.getElementById('catalogHeading');
