@@ -3363,7 +3363,7 @@ async function finalizeAndPersistOrder(newOrder, codMeta = null) {
                 <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover bg-ivory-dark shrink-0" />
                 <div>
                   <p class="font-semibold text-charcoal">${p.name}</p>
-                  <p class="text-[11px] text-charcoal-muted">${p.sizes.join(', ')}</p>
+<p class="text-[11px] text-charcoal-muted">${(Array.isArray(p.sizes) ? p.sizes : String(p.sizes || '').split(',').map(s => s.trim()).filter(Boolean)).join(', ') || 'Standard'}</p>
                 </div>
               </div>
             </td>
