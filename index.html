@@ -1761,9 +1761,32 @@ const CATEGORY_TREE = {
       ADMIN_AUTH: 'up_admin_auth_v1',
       SUPABASE_CFG: 'up_supabase_cfg_v1'
     };
+function normalizeArray(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === 'string') {
+    const trimmed = val.trim();
+    if (!trimmed) return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) return parsed;
+    } catch (_) {}
+    return trimmed.split(',').map(s => s.trim()).filter(Boolean);
+  }
+  return [];
+}
 
+function normalizeProduct(p) {
+  if (!p || typeof p !== 'object') return null;
+  return {
+    ...p,
+    sizes: normalizeArray(p.sizes),
+    colors: normalizeArray(p.colors),
+    price: Number(p.price) || 0,
+    stock: Number(p.stock) || 0
+  };
+}
     let state = {
-      products: JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || INITIAL_PRODUCTS,
+     products: (JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || INITIAL_PRODUCTS).map(normalizeProduct).filter(Boolean),
       orders: JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [
         {
           id: 'UP-2026-8412',
@@ -1927,22 +1950,26 @@ async function syncOrderInsertOrUpdate(order) {
           // Fetch live products & approved reviews if tables exist
           const { data: remoteProducts, error: prodErr } = await supabaseClient.from('products').select('*');
           if (!prodErr && Array.isArray(remoteProducts)) {
-            state.products = remoteProducts.map(p => ({
-              id: p.id,
-              name: p.name,
-              category: p.category,
-              shopSource: p.shop_source,
-              price: Number(p.price),
-              discountType: p.discount_type || 'none',
-              discountValue: Number(p.discount_value || 0),
-              stock: Number(p.stock || 0),
-              outOfStock: Boolean(p.out_of_stock),
-              sizes: p.sizes || ['Standard'],
-              colors: p.colors || ['Natural'],
-              image: p.image,
-              description: p.description,
-              featured: Boolean(p.featured)
-            }));
+       state.products = (remoteProducts || []).map(p => {
+      const sizes = normalizeArray(p.sizes);
+      const colors = normalizeArray(p.colors);
+      return {
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        shopSource: p.shop_source,
+        price: Number(p.price) || 0,
+        discountType: p.discount_type || 'none',
+        discountValue: Number(p.discount_value || 0),
+        stock: Number(p.stock || 0),
+        outOfStock: Boolean(p.out_of_stock),
+        sizes: sizes.length ? sizes : ['Standard'],
+        colors: colors.length ? colors : ['Natural'],
+        image: p.image,
+        description: p.description,
+        featured: Boolean(p.featured)
+      };
+    });
             persistState();
             renderCatalog();
             updateHeroSpotlight();
